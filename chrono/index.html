@@ -15,6 +15,9 @@
 <style>
   @font-face{font-family:"T1";src:url("../commun/polices/x1.woff2") format("woff2");font-weight:400;font-display:block}
   @font-face{font-family:"T1";src:url("../commun/polices/x2.woff2") format("woff2");font-weight:700 800;font-display:block}
+  /* Caractères absents de T1 (! ? % € + « » …), complétés par un sous-ensemble d'Inter (OFL), comme dans la Newsletter */
+  @font-face{font-family:"T1";src:url("../commun/polices/x-complement-regular.woff2") format("woff2");font-weight:400;unicode-range:U+0021-0026,U+0028-002B,U+002F,U+003B-0040,U+005B-0060,U+007B-007E,U+00A0-00AC,U+00AE-00B6,U+00B8-00BF,U+00C1-00C8,U+00CA-00DF,U+00E1,U+00E3-00E6,U+00EB-00ED,U+00EF-00F3,U+00F5-00F8,U+00FA,U+00FC-00FF,U+0152-0153,U+2009,U+2013-2014,U+2018,U+201C-201D,U+2022,U+202F,U+2039-203A,U+20AC,U+2192,U+25CF,U+2713;font-display:block}
+  @font-face{font-family:"T1";src:url("../commun/polices/x-complement-bold.woff2") format("woff2");font-weight:700 800;unicode-range:U+0021-0026,U+0028-002B,U+002F,U+003B-0040,U+005B-0060,U+007B-007E,U+00A0-00AC,U+00AE-00B6,U+00B8-00BF,U+00C1-00C8,U+00CA-00DF,U+00E1,U+00E3-00E6,U+00EB-00ED,U+00EF-00F3,U+00F5-00F8,U+00FA,U+00FC-00FF,U+0152-0153,U+2009,U+2013-2014,U+2018,U+201C-201D,U+2022,U+202F,U+2039-203A,U+20AC,U+2192,U+25CF,U+2713;font-display:block}
   @font-face{font-family:"Novotype locale";src:local("Novotype Regular"),local("Novotype-Regular");font-weight:400}
   @font-face{font-family:"Novotype locale";src:local("Novotype Medium"),local("Novotype-Medium");font-weight:700}
   :root{--mag:#C2286A;--mag2:#A01A55;--rosepale:#FBE4EC;--ui-bg:#f6f1f4;--ui-card:#fff;--ui-line:#e7dbe2;--ui-ink:#2b1225;--ui-muted:#8b6f80}
@@ -171,13 +174,19 @@
   .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 
   /* ===== LE VISUEL (1080 × 1080 / 1350 / 1920) ===== */
+  /* Charte UNAC (DA de Yanis) : rose #B33866 en aplat, gris clair #EBEBEB, texte #2B2B30, dégradés framboise → prune.
+     Ni italique, ni ombre portée, ni étiquette au-dessus des titres. --acc = la couleur d'accent sur fond blanc. */
   .page{position:relative;overflow:hidden;color:#fff;font-family:"T1",Inter,system-ui,sans-serif;background:var(--bg);display:flex;flex-direction:column;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;--k:1}
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;--k:1;--acc:#B33866;--rs:currentColor}
+  .page.clair{color:#2B2B30;--rs:#B33866}
+  .rs{color:var(--rs);font-weight:700}
+  mark{background:#FFFC00;color:#2B2B30;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .page .suite{position:absolute;right:110px;top:-14px;z-index:5;background:#FFFC00;color:#B33866;font-weight:700;font-size:62px;line-height:1;padding:96px 40px 30px;transform:rotate(-4deg)}
   .page .avion{position:absolute;left:0;top:170px;width:350px;pointer-events:none}
   .page .logo{position:absolute;right:120px;top:90px;width:190px}
-  .page.logobas .logo{top:auto;bottom:70px;width:200px}
+  .page.logobas .logo{top:auto;bottom:60px;right:auto;left:50%;width:150px;transform:translateX(-50%)}
   .page .logo.hop{width:240px;top:76px;right:105px}
-  .page.logobas .logo.hop{top:auto;bottom:56px;width:245px}
+  .page.logobas .logo.hop{top:auto;bottom:50px;width:190px}
   .page .zone{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:var(--just,center);padding:var(--pt,420px) 140px var(--pb,110px) 160px;gap:calc(var(--k)*54px)}
   .page.sansavion .zone{--pt:300px}
   .page:not(.sansavion):not(.titre1) .zone{--pt:400px}
@@ -215,89 +224,108 @@
     radial-gradient(ellipse 35% 96% at 66% 67%,#9c5276b8,transparent 78%),linear-gradient(113deg,#07171e,#213950 48%,#081418 90%)}
   .ban-bleu .ban-texte{top:47%;gap:2.5cqw}
   .galerie .th[data-modele^="banniere-"]{aspect-ratio:2.4}
-  .page.logobas .zone{--pb:70px}
+  .page.logobas .zone{--pb:250px}
+  .page.story.logobas .logo{top:auto;bottom:360px}
+  .page.story.logobas .zone{--pb:540px}
   .page.logobas .zone > .cta:last-child{margin-top:80px}
-  .page.logobas .sign{min-height:250px;display:flex;align-items:flex-end;padding-right:290px}
-  .page.titre1 .zone{--pt:40px}
-  .gt{position:relative;text-align:center;margin:0 -100px 0 -120px;overflow:hidden;padding-top:calc(var(--k)*26px)}
-  .gt .g{position:absolute;left:0;right:0;top:0;font-size:calc(var(--k)*170px);font-weight:700;line-height:1;opacity:.18;letter-spacing:-.01em;white-space:nowrap}
-  .gt h1{position:relative;margin:0;font-size:calc(var(--k)*118px);font-weight:700;line-height:1;letter-spacing:-.01em}
-  .gt p{position:relative;margin:calc(var(--k)*14px) 0 0;font-size:calc(var(--k)*40px);font-weight:700}
-  .acc{margin:0;font-size:calc(var(--k)*56px);font-style:italic;line-height:1.15}
+  .page.titre1 .zone{--pt:330px}
+  .page.titre1:not(.sansavion) .zone{--pt:430px}
+  /* Grand titre : écho horizontal en transparence, comme « YVR » de Yanis */
+  .gt{position:relative;margin:0}
+  .gt h1{margin:0;font-size:calc(var(--k)*150px);font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;display:flex}
+  .gt h1 .m{position:relative;z-index:3}
+  .gt h1 .e{opacity:.3;margin-left:var(--dec,-.7em);position:relative;z-index:2}
+  .gt h1 .e + .e{opacity:.15;z-index:1}
+  .gt.sans h1{white-space:normal;display:block}
+  .page.clair .gt h1{color:#B33866}
+  .gt p{margin:calc(var(--k)*18px) 0 0;font-size:calc(var(--k)*46px);font-weight:700;line-height:1.2}
+  .acc{margin:0;font-size:calc(var(--k)*56px);line-height:1.15}
   .acc.petit{font-size:calc(var(--k)*44px)}
   .acc sup{font-size:.55em}
   .fig{display:flex;align-items:center;gap:calc(var(--k)*44px);margin:0}
   .fig .t{font-size:calc(var(--k)*84px);line-height:1.08}
   .fig .t b{font-weight:700;white-space:nowrap}
-  .badge{flex:none;width:calc(var(--k)*160px);height:calc(var(--k)*160px);border-radius:50%;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center}
-  .badge span{width:84%;height:84%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--k)*48px);letter-spacing:-.01em}
-  .badge.vert span{background:#3E8C2A}.badge.rouge span{background:#D43B2E}.badge.blanc span{background:#fff;color:var(--bg)}
+  .badge{flex:none;width:calc(var(--k)*160px);height:calc(var(--k)*160px);border-radius:50%;background:#D7A1B8;display:flex;align-items:center;justify-content:center}
+  .badge span{width:84%;height:84%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--k)*48px);letter-spacing:-.01em;color:#fff}
+  .badge.vert span{background:#068E06}.badge.rouge span{background:#8F1100}.badge.blanc span{background:#fff;color:var(--acc)}
+  .page.clair .badge.blanc span{background:#B33866;color:#fff}
   .tx{margin:0;font-size:calc(var(--k)*46px);line-height:1.38}
   .tx.grand{font-size:calc(var(--k)*58px);line-height:1.3}
   .tx b,.acc b{font-weight:700}
   .lig{display:flex;align-items:center;gap:calc(var(--k)*60px)}
   .lig img{width:calc(var(--k)*270px);flex:none}
   .lig .tx{flex:1}
-  .carte{background:#fff;color:#2B2B30;border-radius:calc(var(--k)*38px);padding:calc(var(--k)*50px) calc(var(--k)*60px);display:flex;gap:calc(var(--k)*40px);box-shadow:0 18px 40px rgba(40,0,20,.18);margin:0 -40px 0 -60px}
+  .carte{background:#fff;color:#2B2B30;border-radius:calc(var(--k)*38px);padding:calc(var(--k)*50px) calc(var(--k)*60px);display:flex;gap:calc(var(--k)*40px);margin:0 -40px 0 -60px;--rs:var(--acc)}
   .carte .it{flex:1;display:flex;align-items:center;gap:calc(var(--k)*34px)}
   .carte img{width:calc(var(--k)*150px);flex:none}
   .carte p{margin:0;font-size:calc(var(--k)*44px);line-height:1.25}
   .carte b{font-weight:700}
-  .concl{margin:0 -140px 0 -160px;background:#EBEBEB;color:var(--bg);padding:calc(var(--k)*76px) 140px calc(var(--k)*76px) 160px}
+  .concl{margin:0 -140px 0 -160px;background:#EBEBEB;color:var(--acc);padding:calc(var(--k)*76px) 140px calc(var(--k)*76px) 160px}
+  .page.clair .concl{background:#B33866;color:#fff;--rs:#fff}
   .concl p{margin:0;font-size:calc(var(--k)*56px);line-height:1.38;font-weight:700}
   .sign{margin:0;font-size:calc(var(--k)*52px);font-weight:700;padding-right:300px}
   .esp{height:calc(var(--k)*40px)}
 
-  /* ===== Blocs ajoutés : étiquette, alerte, question, date, avant/après, étapes, citation, bouton ===== */
-  .etq{align-self:flex-start;display:inline-flex;align-items:center;gap:calc(var(--k)*16px);border-radius:999px;padding:calc(var(--k)*16px) calc(var(--k)*34px);font-size:calc(var(--k)*34px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1}
-  .etq.blanc{background:#fff;color:var(--bg)}.etq.jaune{background:#FFD23F;color:#3A1530}.etq.rouge{background:#E63B2E;color:#fff}.etq.contour{border:calc(var(--k)*4px) solid #fff;color:#fff}
-  .etq i{font-style:normal;width:calc(var(--k)*18px);height:calc(var(--k)*18px);border-radius:50%;background:currentColor;animation:none}
-  .alr{display:flex;gap:calc(var(--k)*40px);align-items:flex-start;background:#FFD23F;color:#2B1225;border-radius:calc(var(--k)*34px);padding:calc(var(--k)*46px) calc(var(--k)*54px);margin:0 -40px 0 -60px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
-  .alr svg{flex:none;width:calc(var(--k)*130px);height:calc(var(--k)*130px)}
-  .alr h3{margin:0 0 calc(var(--k)*10px);font-size:calc(var(--k)*50px);line-height:1.1;font-weight:700}
-  .alr p{margin:0;font-size:calc(var(--k)*42px);line-height:1.3}
+  /* ===== Blocs : étiquette, alerte, question, date, avant/après, étapes, source, bouton… (sobres, sans ombre ni italique) ===== */
+  .etq{align-self:flex-start;display:inline-flex;align-items:center;border-radius:calc(var(--k)*16px);padding:calc(var(--k)*14px) calc(var(--k)*30px);font-size:calc(var(--k)*32px);font-weight:700;letter-spacing:.06em;line-height:1}
+  .etq.blanc{background:#fff;color:var(--acc)}.etq.jaune{background:#FFFC00;color:#2B2B30}.etq.rouge{background:#8F1100;color:#fff}.etq.contour{border:calc(var(--k)*4px) solid currentColor}
+  .page.clair .etq.blanc{background:#B33866;color:#fff}
+  /* Alerte : bandeau jaune pleine largeur avec gyrophare, comme « Expérimentations produit » */
+  .alr{display:flex;gap:calc(var(--k)*40px);align-items:center;background:#FFFC00;color:#2B2B30;margin:0 -140px 0 -160px;padding:calc(var(--k)*56px) 140px calc(var(--k)*56px) 160px;--rs:#B33866}
+  .alr svg{flex:none;width:calc(var(--k)*100px);height:calc(var(--k)*100px)}
+  .alr h3{margin:0 0 calc(var(--k)*10px);font-size:calc(var(--k)*50px);line-height:1.15;font-weight:700}
+  .alr p{margin:0;font-size:calc(var(--k)*42px);line-height:1.35}
   .alr b{font-weight:700}
   .qr .q{margin:0;font-size:calc(var(--k)*64px);line-height:1.15;font-weight:700}
-  .qr .q::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:calc(var(--k)*92px);height:calc(var(--k)*92px);border-radius:50%;background:#fff;color:var(--bg);font-size:calc(var(--k)*64px);margin-right:calc(var(--k)*26px);vertical-align:calc(var(--k)*-8px)}
-  .qr .r{margin:calc(var(--k)*44px) -40px 0 -60px;background:#fff;color:#2B2B30;border-radius:calc(var(--k)*38px);padding:calc(var(--k)*50px) calc(var(--k)*60px);font-size:calc(var(--k)*44px);line-height:1.35;box-shadow:0 18px 40px rgba(40,0,20,.18);position:relative}
-  .qr .r::before{content:"";position:absolute;left:calc(var(--k)*80px);top:calc(var(--k)*-26px);border:calc(var(--k)*28px) solid transparent;border-top:0;border-bottom-color:#fff}
-  .qr .r b{font-weight:700;color:var(--bg)}
+  .qr .r{margin:calc(var(--k)*40px) 0 0;background:#fff;color:#2B2B30;border-radius:calc(var(--k)*32px);padding:calc(var(--k)*46px) calc(var(--k)*56px);font-size:calc(var(--k)*44px);line-height:1.35;--rs:var(--acc)}
+  .qr .r b{font-weight:700;color:var(--acc)}
   .dat{display:flex;align-items:center;gap:calc(var(--k)*56px)}
-  .dat .cal{flex:none;width:calc(var(--k)*300px);background:#fff;color:var(--bg);border-radius:calc(var(--k)*38px);overflow:hidden;text-align:center;box-shadow:0 18px 40px rgba(40,0,20,.25)}
-  .dat .cal .j{background:#2B1225;color:#fff;font-size:calc(var(--k)*40px);font-weight:700;letter-spacing:.12em;padding:calc(var(--k)*16px) 0;text-transform:uppercase}
-  .dat .cal .n{font-size:calc(var(--k)*150px);font-weight:700;line-height:1;padding-top:calc(var(--k)*20px)}
-  .dat .cal .m{font-size:calc(var(--k)*42px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-bottom:calc(var(--k)*24px)}
+  .dat .cal{flex:none;width:calc(var(--k)*290px);background:#fff;color:#B33866;border-radius:calc(var(--k)*32px);text-align:center;padding:calc(var(--k)*26px) 0}
+  .page.clair .dat .cal{background:#B33866;color:#fff}
+  .dat .cal .j,.dat .cal .m{font-size:calc(var(--k)*40px);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .dat .cal .n{font-size:calc(var(--k)*150px);font-weight:700;line-height:1}
   .dat .inf{flex:1;display:flex;flex-direction:column;gap:calc(var(--k)*20px)}
   .dat .inf div{font-size:calc(var(--k)*46px);line-height:1.25;display:flex;gap:calc(var(--k)*22px);align-items:baseline}
-  .dat .inf div::before{content:"";flex:none;width:calc(var(--k)*20px);height:calc(var(--k)*20px);border-radius:50%;background:#FFD23F;transform:translateY(calc(var(--k)*-6px))}
+  .dat .inf div::before{content:"";flex:none;width:calc(var(--k)*20px);height:calc(var(--k)*20px);border-radius:50%;background:var(--rs);transform:translateY(calc(var(--k)*-6px))}
   .dat .inf b{font-weight:700}
-  .ap{display:flex;gap:calc(var(--k)*30px);margin:0 -40px 0 -60px;align-items:stretch}
-  .ap > div{flex:1;border-radius:calc(var(--k)*38px);padding:calc(var(--k)*44px) calc(var(--k)*46px);display:flex;flex-direction:column;gap:calc(var(--k)*20px)}
-  .ap .av{background:rgba(0,0,0,.22);color:rgba(255,255,255,.88)}
-  .ap .apr{background:#fff;color:#2B2B30;box-shadow:0 18px 40px rgba(40,0,20,.2)}
-  .ap .lb{font-size:calc(var(--k)*34px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:calc(var(--k)*14px)}
-  .ap .av .lb::before{content:"✕";display:inline-flex;align-items:center;justify-content:center;width:calc(var(--k)*54px);height:calc(var(--k)*54px);border-radius:50%;background:#D43B2E;color:#fff;font-size:calc(var(--k)*30px)}
-  .ap .apr .lb{color:var(--bg)}
-  .ap .apr .lb::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:calc(var(--k)*54px);height:calc(var(--k)*54px);border-radius:50%;background:#3E8C2A;color:#fff;font-size:calc(var(--k)*32px)}
+  .ap{display:flex;gap:calc(var(--k)*30px);align-items:stretch}
+  .ap > div{flex:1;border-radius:calc(var(--k)*32px);padding:calc(var(--k)*44px) calc(var(--k)*46px);display:flex;flex-direction:column;gap:calc(var(--k)*18px)}
+  .ap .av{background:rgba(255,255,255,.18)}
+  .page.clair .ap .av{background:#F7EBF0}
+  .ap .apr{background:#fff;color:#2B2B30;--rs:var(--acc)}
+  .page.clair .ap .apr{background:#B33866;color:#fff;--rs:#fff}
+  .ap .lb{font-size:calc(var(--k)*34px);font-weight:700}
+  .ap .apr .lb{color:var(--acc)}
+  .page.clair .ap .apr .lb{color:#fff}
   .ap p{margin:0;font-size:calc(var(--k)*42px);line-height:1.3}
-  .ap .av p{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:calc(var(--k)*3px)}
+  .ap .av p{text-decoration:line-through;text-decoration-thickness:calc(var(--k)*3px);opacity:.75}
   .ap b{font-weight:700}
   .eta{display:flex;flex-direction:column;gap:calc(var(--k)*30px);margin:0;padding:0;list-style:none}
-  .eta li{display:flex;align-items:center;gap:calc(var(--k)*36px);font-size:calc(var(--k)*46px);line-height:1.25}
-  .eta li > span{flex:none;width:calc(var(--k)*96px);height:calc(var(--k)*96px);border-radius:50%;background:#fff;color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--k)*50px)}
-  .eta.coches li > span{background:#3E8C2A;color:#fff}
-  .eta.fleches li > span{background:transparent;border:calc(var(--k)*5px) solid #fff;color:#fff}
+  .eta li{display:flex;align-items:center;gap:calc(var(--k)*34px);font-size:calc(var(--k)*46px);line-height:1.25}
+  .eta li > span{flex:none;width:calc(var(--k)*88px);height:calc(var(--k)*88px);border-radius:50%;background:#fff;color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--k)*46px)}
+  .page.clair .eta li > span{background:#B33866;color:#fff}
+  /* coches et flèches cerclées au trait, comme dans les visuels de Yanis */
+  .eta.coches li > span,.eta.fleches li > span{background:none;color:inherit;width:calc(var(--k)*72px);height:calc(var(--k)*72px)}
+  .page.clair .eta.coches li > span,.page.clair .eta.fleches li > span{background:none;color:#B33866}
+  .eta li > span svg{width:100%;height:100%}
   .eta b{font-weight:700}
-  .eta.relies li{position:relative}
-  .eta.relies li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--k)*46px);top:calc(var(--k)*96px);height:calc(var(--k)*30px);width:calc(var(--k)*4px);background:rgba(255,255,255,.55)}
-  .cit{position:relative;padding-top:calc(var(--k)*150px)}
-  .cit::before{content:"“";position:absolute;left:calc(var(--k)*-14px);top:calc(var(--k)*-60px);font-size:calc(var(--k)*360px);line-height:1;font-weight:700;color:rgba(255,255,255,.28);font-family:Georgia,serif}
-  .cit p{margin:0;font-size:calc(var(--k)*62px);line-height:1.22;font-weight:700}
-  .cit p b{color:#FFD23F}
-  .cit .au{margin-top:calc(var(--k)*40px);display:flex;align-items:center;gap:calc(var(--k)*22px);font-size:calc(var(--k)*36px);font-weight:700;letter-spacing:.04em;opacity:.9}
-  .cit .au::before{content:"";width:calc(var(--k)*70px);height:calc(var(--k)*5px);background:#fff}
+  /* reliés : frise de dates (points cerclés reliés par un filet) */
+  .eta.relies li{position:relative;align-items:flex-start}
+  .eta.relies li > span{width:calc(var(--k)*64px);height:calc(var(--k)*64px);background:rgba(255,255,255,.35)}
+  .eta.relies li > span::after{content:"";width:56%;height:56%;border-radius:50%;background:#fff}
+  .page.clair .eta.relies li > span{background:#E2BFCF}
+  .page.clair .eta.relies li > span::after{background:#B33866}
+  .eta.relies li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--k)*30px);top:calc(var(--k)*64px);height:calc(100% - var(--k)*34px);width:calc(var(--k)*4px);background:rgba(255,255,255,.55)}
+  .page.clair .eta.relies li:not(:last-child)::after{background:#D9A3B9}
+  /* Source citée : extrait encadré blanc, passage surligné, source en dessous */
+  .cit{display:flex;flex-direction:column;gap:calc(var(--k)*18px)}
+  .cit .ext{background:#fff;color:#2B2B30;padding:calc(var(--k)*46px) calc(var(--k)*54px);transform:rotate(-1deg);margin:0 -40px 0 -60px;--rs:var(--acc)}
+  .page.clair .cit .ext{outline:2px solid #DCDCDC}
+  .cit p{margin:0;font-size:calc(var(--k)*42px);line-height:1.45}
+  .cit p b{font-weight:700}
+  .cit .au{align-self:flex-end;font-size:calc(var(--k)*30px);opacity:.85}
   .qrb{display:flex;align-items:center;gap:calc(var(--k)*50px)}
-  .qrb .qrc{flex:none;width:calc(var(--k)*270px);height:calc(var(--k)*270px);background:#fff;border-radius:calc(var(--k)*30px);padding:calc(var(--k)*14px);box-shadow:0 18px 40px rgba(40,0,20,.25)}
+  .qrb .qrc{flex:none;width:calc(var(--k)*270px);height:calc(var(--k)*270px);background:#fff;border-radius:calc(var(--k)*30px);padding:calc(var(--k)*14px)}
   .qrb .qrc svg{width:100%;height:100%;display:block}
   .qrb .qt{display:flex;flex-direction:column;gap:calc(var(--k)*12px)}
   .qrb .qt b{font-size:calc(var(--k)*54px);line-height:1.1;font-weight:700}
@@ -307,33 +335,89 @@
   /* illustration en débord bas-droite et bandeau gris d'action : hors du flux, posés sur la page */
   .page .zone > .illu.debord{position:absolute;right:-150px;bottom:-140px;z-index:2;display:block;pointer-events:none}
   .illu.debord img{width:860px;max-width:none}.illu.debord.petite img{width:740px}.illu.debord.grande img{width:980px}.illu.debord.pleine img{width:1100px}
-  .page .zone > .bandeau-bas{position:absolute;left:0;bottom:var(--bb,44px);width:74%;z-index:1;background:#EBEBEB;color:#2B1225;display:flex;align-items:center;gap:18px;padding:34px 30px 34px 60px;font-size:37px;white-space:nowrap;font-weight:700;line-height:1.15}
-  .bandeau-bas span{flex:none}.bandeau-bas svg{width:40px;height:40px;flex:none}
+  .page .zone > .bandeau-bas{position:absolute;left:0;bottom:var(--bb,44px);width:74%;z-index:1;background:#EBEBEB;color:#2B2B30;display:flex;align-items:center;gap:18px;padding:34px 30px 34px 60px;font-size:37px;white-space:nowrap;font-weight:700;line-height:1.15}
+  .page.clair .zone > .bandeau-bas{background:#B33866;color:#fff}
+  .bandeau-bas span{flex:none}.bandeau-bas svg{width:52px;height:52px;flex:none}
   .page.story .zone > .bandeau-bas{--bb:270px}
   .page.story .logo{top:250px}
   .page.story .zone > .bandeau-bas{--bb:250px;font-size:33px;padding-left:50px}
   .page.story .zone > .illu.debord{bottom:-40px;right:-250px}
   .page.story .zone{--pt:560px;--pb:270px}
+  .page.story .suite{top:230px}
   .illu.gauche{justify-content:flex-start}.illu.droite{justify-content:flex-end}
   .illu img{display:block;width:calc(var(--k)*620px);max-width:100%;height:auto}
   .illu.petite img{width:calc(var(--k)*430px)}.illu.grande img{width:calc(var(--k)*800px)}
   .illu.pleine{margin:0 -40px 0 -60px}.illu.pleine img{width:100%}
-  .illu.f-carte img{background:#fff;border-radius:calc(var(--k)*40px);padding:calc(var(--k)*30px) calc(var(--k)*36px);box-shadow:0 18px 40px rgba(40,0,20,.25)}
+  .illu.f-carte img{background:#fff;border-radius:calc(var(--k)*40px);padding:calc(var(--k)*30px) calc(var(--k)*36px)}
   .illu.f-disque img{background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.95) 0 58%,rgba(255,255,255,0) 59%);padding:calc(var(--k)*24px)}
   .por{display:flex;align-items:center;gap:calc(var(--k)*50px)}
-  .por .ph{flex:none;width:calc(var(--k)*290px);height:calc(var(--k)*290px);border-radius:50%;padding:calc(var(--k)*10px);background:#fff;box-shadow:0 18px 40px rgba(40,0,20,.25)}
+  .por .ph{flex:none;width:calc(var(--k)*290px);height:calc(var(--k)*290px);border-radius:50%;padding:calc(var(--k)*10px);background:#fff}
   .por .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
   .por .pt{display:flex;flex-direction:column;gap:calc(var(--k)*8px)}
-  .por .ro{font-size:calc(var(--k)*34px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+  .por .ro{font-size:calc(var(--k)*34px);font-weight:700;opacity:.85}
   .por b{font-size:calc(var(--k)*62px);line-height:1.05;font-weight:700}
-  .por i{font-size:calc(var(--k)*44px);font-style:italic;opacity:.9}
-  .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:calc(var(--k)*24px);background:#fff;color:var(--bg);border-radius:999px;padding:calc(var(--k)*30px) calc(var(--k)*54px);font-size:calc(var(--k)*44px);font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.25)}
-  .cta.jaune{background:#FFD23F;color:#2B1225}
+  .por i{font-size:calc(var(--k)*44px);font-style:normal;opacity:.9}
+  .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:calc(var(--k)*24px);background:#fff;color:var(--acc);border-radius:calc(var(--k)*16px);padding:calc(var(--k)*28px) calc(var(--k)*46px);font-size:calc(var(--k)*44px);font-weight:700}
+  .page.clair .cta{background:#B33866;color:#fff}
+  .cta.jaune{background:#FFFC00;color:#2B2B30}
   .cta.centre{align-self:center}
-  .cta svg{width:calc(var(--k)*44px);height:calc(var(--k)*44px)}
-  .page.flash::after{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(-45deg,#FFD23F 0 34px,#2B1225 34px 68px)}
-  .page.flash.logobas::after{top:auto;bottom:0}
+  .cta svg{width:calc(var(--k)*52px);height:calc(var(--k)*52px)}
 
+  /* ===== Blocs de la trame UNAC ===== */
+  /* Bandeau titre rose en haut de page (Le Mot du Mardi, Préférences planning) ; « IMPORTANT » en jaune coupé par le bas du bandeau */
+  .ent{margin:0 -140px 0 -160px;background:#B33866;color:#fff;padding:calc(var(--k)*70px) 340px calc(var(--k)*64px) 160px;overflow:hidden;--rs:#fff}
+  .page.entete1 .zone{--pt:0px}
+  .page.suite-on .ent{padding-right:440px}
+  .page.entete1 .ent{padding-top:120px}
+  .ent.avec-mot{padding-bottom:0}
+  .ent .es{margin:0 0 calc(var(--k)*16px);font-size:calc(var(--k)*44px);line-height:1.2}
+  .ent h2{margin:0;font-size:calc(var(--k)*70px);font-weight:400;line-height:1.12}
+  .ent b,.ent h2 b{font-weight:700}
+  .ent .em{margin:calc(var(--k)*30px) 0 calc(var(--k)*-0.2em);font-family:"Novotype locale",T1,Inter,sans-serif;font-weight:700;font-size:calc(var(--k)*170px);line-height:1;letter-spacing:.06em;color:#FFFC00;text-transform:uppercase;white-space:nowrap}
+  /* Titre de section en Novotype (capitales) : le reste en Regular, le mot clé en Medium */
+  .ts{margin:0;font-family:"Novotype locale",T1,Inter,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.08;font-size:calc(var(--k)*72px)}
+  .ts b{font-weight:700}
+  .ts.geant{font-size:calc(var(--k)*54px);letter-spacing:.08em}
+  .ts.geant b{display:block;font-size:calc(var(--k)*210px);letter-spacing:0;line-height:1}
+  .ts.centre{text-align:center}
+  .ts.rose{color:#B33866}.ts.jaune{color:#FFFC00}
+  /* Pavé d'information pleine largeur : rose foncé (info clé), rose clair, encadré blanc, vert (avancée), bordeaux (bon à savoir) */
+  .pave{margin:0 -140px 0 -160px;padding:calc(var(--k)*56px) 140px calc(var(--k)*58px) 160px;font-size:calc(var(--k)*44px);line-height:1.4}
+  .pave p{margin:0}
+  .pave h4{margin:0 0 calc(var(--k)*12px);font-size:calc(var(--k)*36px);font-weight:700}
+  .pave b{font-weight:700}
+  .pave.fonce{background:linear-gradient(180deg,#A3285C,#C2306E);color:#fff;--rs:#fff}
+  .pave.clair{background:rgba(255,255,255,.2);color:#fff;--rs:#fff}
+  .page.clair .pave.clair{background:#F7EBF0;color:#2B2B30;--rs:#B33866}
+  .pave.blanc{margin:0;border-radius:calc(var(--k)*36px);padding:calc(var(--k)*46px) calc(var(--k)*54px);background:#fff;color:#2B2B30;--rs:var(--acc)}
+  .pave.vert{background:#068E06;color:#fff;font-weight:700;--rs:#fff}
+  .pave.bordeaux{background:#8F1100;color:#fff;--rs:#fff}
+  .pave.bordeaux h4{color:#F2A7B8}
+  /* Évolution : ancien chiffre barré → nouveau chiffre, pastille (YVR 3ON → 4ON) */
+  .evo{display:flex;align-items:center;gap:calc(var(--k)*30px)}
+  .evo .av{font-size:calc(var(--k)*140px);font-weight:700;line-height:1;opacity:.5;text-decoration:line-through;text-decoration-thickness:calc(var(--k)*9px);white-space:nowrap}
+  .evo .ap2{font-size:calc(var(--k)*140px);font-weight:700;line-height:1;white-space:nowrap}
+  .page.clair .evo .ap2{color:#B33866}
+  .evo > svg{flex:none;width:calc(var(--k)*110px);height:calc(var(--k)*70px);opacity:.5}
+  .evo .badge{margin-left:calc(var(--k)*10px)}
+  /* Intertitre en onglet */
+  .itt{align-self:flex-start;background:#fff;color:var(--acc);font-size:calc(var(--k)*42px);font-weight:700;line-height:1.2;padding:calc(var(--k)*14px) calc(var(--k)*30px)}
+  .page.clair .itt{background:#B33866;color:#fff}
+  /* Contacts de la Permanence */
+  .ctc{background:#fff;color:#2B2B30;border-radius:calc(var(--k)*40px);padding:calc(var(--k)*46px) calc(var(--k)*52px);display:flex;flex-direction:column;gap:calc(var(--k)*24px);font-size:calc(var(--k)*40px);line-height:1.35;--rs:var(--acc)}
+  .ctc > div{display:flex;align-items:flex-start;gap:calc(var(--k)*24px)}
+  .ctc svg{flex:none;width:calc(var(--k)*50px);height:calc(var(--k)*50px);color:var(--acc)}
+  .ctc b{font-weight:700}
+  .ctc small{display:block;font-size:.8em;color:#6B6B70}
+  /* Bloc final appli UNAC (consigne : chaque support se termine par ce bloc) */
+  .appli{display:flex;align-items:center;gap:calc(var(--k)*30px);border-top:calc(var(--k)*3px) solid rgba(255,255,255,.45);padding-top:calc(var(--k)*40px)}
+  .page.clair .appli{border-top-color:#D9A3B9}
+  .appli svg{flex:none;width:calc(var(--k)*78px);height:calc(var(--k)*78px)}
+  .page.clair .appli svg{color:#B33866}
+  .appli b{display:block;font-size:calc(var(--k)*46px);font-weight:700;line-height:1.2}
+  .appli span{display:block;font-size:calc(var(--k)*38px);line-height:1.3;margin-top:calc(var(--k)*6px)}
+  .page .zone > .appli:last-child{margin-top:auto}
+  .page.mesure .zone > .appli:last-child{margin-top:0}
   .pwrap{margin:0 auto 22px}
   @media screen and (max-width:900px){
     .top{flex-wrap:wrap;gap:10px;padding:10px 12px}
@@ -400,60 +484,120 @@
 
 <script src="../commun/vendor/qrcode.js"></script>
 <script>
+/* ---------- Modèles Air France : la trame UNAC, dans la DA de Yanis ----------
+   Une publication = une couverture de rubrique, 1 à 3 pages intérieures, une clôture.
+   Repères : ++texte++ = gras rose (sur fond gris), ==texte== = surligné jaune, **texte** = gras. */
+const BLOCS_CLOTURE = [
+  {type:"texte", texte:"Vos délégués UNAC\n**sont là pour vous.**", taille:"grand"},
+  {type:"contacts", lignes:"++La Permanence++ vous accueille 7/7J · Cité PN, 2e étage, ascenseurs rouges\n**01 41 56 40 76 / 77**\nWhatsApp **06 71 00 77 80**\n**permanence@unac.asso.fr**"},
+  {type:"appli", titre:"Un doute, une question ?", texte:"Tchat appli UNAC · 24h/24, 7j/7"}];
 const MODELES = {
-  chiffres: {nom:"Résultats T3 · MNL", format:"portrait", theme:"prune", avion:true, logo:"haut", slides:[{blocs:[
+  info: {nom:"L’info · Billets R1J", format:"portrait", theme:"rose", avion:true, logo:"haut", slides:[
+    {blocs:[
+      {type:"titre", titre:"Billets R1J", sous:"", echo:"non"},
+      {type:"texte", texte:"Priorité rétablie.\nLes surclassements payants passeront **bel et bien après !**", taille:"grand"},
+      {type:"pave", style:"clair", titre:"", texte:"**L’UNAC et d’autres organisations syndicales** sont intervenues pour faire stopper une énième dégradation des facilités de transport."}]},
+    {theme:"gris", blocs:[
+      {type:"entete", sous:"Billets R1J", titre:"Ce qui **change**", mot:""},
+      {type:"texte", texte:"À compter du **1er février 2027** au plus tard, les R1J seront classés dans le PAM tout en haut de la Regrade List (inversée).", taille:"normal"},
+      {type:"texte", texte:"Et donc, ++en cas de déclassement involontaire, les « surclassements payants » seront déclassés avant les R1J.++", taille:"normal"},
+      {type:"intertitre", texte:"Et ensuite ?"},
+      {type:"pave", style:"blanc", titre:"", texte:"La tarification globale, les produits proposés et la disponibilité R1 seront ++le prochain grand chantier++ auquel s’attèleront vos élus UNAC."}]},
+    {blocs:JSON.parse(JSON.stringify(BLOCS_CLOTURE))}]},
+  avancee: {nom:"Avancée · YVR en 4ON", format:"portrait", theme:"rose", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"YVR", sous:"", echo:"oui"},
+    {type:"texte", texte:"Suite aux remontées de vos délégués UNAC, objectivées par les caractéristiques de l’escale (décalage / temps de vol),", taille:"normal"},
+    {type:"evolution", avant:"3ON", apres:"4ON", badge:"+1", couleur:"vert"},
+    {type:"texte", texte:"**La rotation sur Vancouver passe en 4ON cet été.**\nNous travaillons à la pérennisation de la détente, en parallèle du travail sur d’autres escales sujettes à problèmes.", taille:"normal"}]}]},
+  factuel: {nom:"#Factuel · A220", format:"portrait", theme:"gris", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"A220", sous:"Le plan de flotte était connu dès 2019", echo:"non"},
+    {type:"texte", texte:"L’UNPNC affirme qu’au moment de la signature de la compopeq à 3 PNC sur A220, il n’était pas au courant que l’A220 allait être le futur avion majeur de la flotte…", taille:"normal"},
+    {type:"citation", texte:"Air France s’est engagée à la ==commande ferme de 60 Airbus A220-300==. Les livraisons des premiers appareils devraient intervenir dès le mois de septembre 2021.", auteur:"Air France Corporate, juillet 2019"},
+    {type:"pave", style:"fonce", titre:"", texte:"Affirmer que le plan de flotte A220 n’était pas connu est **un mensonge.** Les PNC méritent l’information juste et éclairée."}]}]},
+  focus: {nom:"Focus · gestion des PAXI", format:"portrait", theme:"magenta", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titreSection", texte:"Gestion des\n**PAXI**", couleur:"texte", taille:"geant", place:"gauche"},
+    {type:"texte", texte:"Depuis plusieurs mois, l’UNAC alerte sans relâche sur l’insuffisante prise en compte des incidents PAXI par la compagnie et sur leurs conséquences pour les PNC concernés.", taille:"normal"},
+    {type:"texte", texte:"**Face à cette réalité, la Direction reconnaît enfin la légitimité de notre revendication :** mieux sécuriser la prise en charge, l’accompagnement et la protection des PNC confrontés aux incivilités passagers.", taille:"normal"}]}]},
+  motMardi: {nom:"Le Mot du Mardi", format:"portrait", theme:"gris", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"entete", sous:"Le Mot du Mardi **#133**", titre:"La Direction d’Air France **inverse les rôles**", mot:""},
+    {type:"texte", texte:"++On ne peut pas allumer l’incendie et se plaindre ensuite de la fumée.++", taille:"grand"},
+    {type:"texte", texte:"Une société ne peut pas se cacher derrière l’encombrement d’une situation qu’elle a elle-même créée en refusant, année après année, de régulariser spontanément.", taille:"normal"},
+    {type:"conclusion", texte:"Les PNC ne seront pas dupes !"},
+    {type:"texte", texte:"++Marie++ Musset\nPrésidente de l’UNAC", taille:"normal"}]}]},
+  aVosCotes: {nom:"À vos côtés · arrêt maladie", format:"portrait", theme:"solennel", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"Arrêt maladie", sous:"", echo:"non"},
+    {type:"texte", texte:"**L’UNAC vous accompagne**, de la pose de l’arrêt jusqu’à la reprise.", taille:"grand"},
+    {type:"etapes", texte:"**Vos droits** pendant l’arrêt\n**Votre rémunération** et vos indemnités\n**La reprise** et la visite médicale\n**Le livret** arrêt maladie PNC", style:"coches"},
+    {type:"appli", titre:"Un doute, une question ?", texte:"Tchat appli UNAC · 24h/24, 7j/7"}]}]},
+  important: {nom:"Important · préférences planning", format:"portrait", theme:"gris", avion:false, logo:"haut", suite:true, slides:[{blocs:[
+    {type:"entete", sous:"", titre:"Préférences **planning supplémentaires**", mot:"Important"},
+    {type:"texte", texte:"Dès l’abandon du projet « Bidding », **L’UNAC** a défendu une alternative simple et ambitieuse : ++conserver le socle des désidératas existant et ajouter des préférences, post-DDA.++", taille:"normal"},
+    {type:"pave", style:"vert", titre:"", texte:"La Direction a entamé des développements en la matière, faisant suite à nos préconisations lors de l’abandon du projet Bidding."},
+    {type:"texte", texte:"**==Des préférences supplémentaires sont les bienvenues, à condition de déjà satisfaire l’existant.==**", taille:"normal"}]}]},
+  /* Pages intérieures et clôture, à enchaîner derrière une couverture */
+  pageTexte: {nom:"Page texte · R1J", format:"portrait", theme:"gris", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"entete", sous:"Billets R1J", titre:"Ce qui **change**", mot:""},
+    {type:"texte", texte:"À compter du **1er février 2027** au plus tard, les R1J seront classés dans le PAM tout en haut de la Regrade List (inversée).", taille:"normal"},
+    {type:"texte", texte:"Et donc, ++en cas de déclassement involontaire, les « surclassements payants » seront déclassés avant les R1J.++", taille:"normal"},
+    {type:"intertitre", texte:"Et ensuite ?"},
+    {type:"pave", style:"blanc", titre:"", texte:"La tarification globale, les produits proposés et la disponibilité R1 seront ++le prochain grand chantier++ auquel s’attèleront vos élus UNAC."}]}]},
+  pointsCles: {nom:"Points clés · accord catégoriel", format:"portrait", theme:"rose", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"Accord catégoriel", sous:"Ce qu’il faut retenir", echo:"non"},
+    {type:"etapes", texte:"**augmentation** du coefficient PV/HC jamais obtenue depuis 2008\n**revalorisation** primes maîtrise\n**DDA repos + DDA vol** sur LC\n**stabilité rotations MC** et modifications encadrées\n**hébergement amélioré** à GIG et CMN\ncongés pour événements familiaux **supplémentaires**", style:"fleches"},
+    {type:"conclusion", texte:"Pourtant il ne s’agit ici que d’une première étape."}]}]},
+  chiffres: {nom:"Chiffres clés · résultats T3", format:"portrait", theme:"rose", avion:true, logo:"haut", slides:[{blocs:[
     {type:"accroche", texte:"Au 3^e trimestre,", taille:"grand"},
     {type:"chiffre", libelle:"Recettes à", valeur:"6 Milliards €", badge:"+5%", couleur:"vert"},
     {type:"chiffre", libelle:"Résultat à", valeur:"811 Millions €", badge:"+5%", couleur:"vert"},
     {type:"accroche", texte:"Ceci étant,", taille:"petit"},
     {type:"texte", texte:"Signer des dérogations pour **réduire le temps d’escale des PNC sur MNL** semble toujours vital au **tandem Direction/UNPNC,** sous couvert d’une ligne dite **« économiquement fragile ».**", taille:"normal"},
     {type:"conclusion", texte:"Nous laissons les PNC apprécier cette étrange rhétorique qui voudrait faire de leurs larges concessions, la condition même de la survie économique d’Air France."}]}]},
-  victoire: {nom:"MCPT4 · victoire UNAC", format:"carre", theme:"framboise", avion:false, logo:"bas", slides:[{blocs:[
-    {type:"titre", titre:"MCPT4", sous:"Belle victoire de l’UNAC pour tous les PNC"},
+  calendrier: {nom:"Calendrier · préférences planning", format:"portrait", theme:"gris", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"entete", sous:"Préférences planning", titre:"Quel **calendrier** ?", mot:""},
+    {type:"texte", texte:"Pour une application à compter des TDS de **mars 2027**", taille:"normal"},
+    {type:"etapes", texte:"Vous pourrez saisir vos préférences dès **début janvier 2027**\nLa saisie se clôturera aux alentours du **8 février 2027**\nPublication des TDS, préférences prises en compte, le **19 février**", style:"relies"},
+    {type:"texte", texte:"++Nous restons tout particulièrement vigilants sur la fameuse « règle des 18h » et celle de « l’équilibrage économique », qui empêchent bon nombre de PNC d’obtenir leur DDA2.++", taille:"normal"}]}]},
+  source: {nom:"Source citée · accord catégoriel", format:"portrait", theme:"gris", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"Ce que dit le texte", sous:"", echo:"non"},
+    {type:"texte", texte:"Des vols tests produit vont être réalisés. **Une garantie inédite** a été inscrite dans l’Accord catégoriel :", taille:"normal"},
+    {type:"citation", texte:"« La signature du présent accord ==ne vaut pas validation par anticipation== des évolutions expérimentées »", auteur:"Accord catégoriel PNC, août 2026"},
+    {type:"pave", style:"fonce", titre:"", texte:"Sans cet encadrement, la Direction pouvait agir seule comme elle l’a toujours fait : **ce garde-fou est donc devenu indispensable.**"}]}]},
+  cloture: {nom:"Clôture · contacts", format:"portrait", theme:"rose", avion:false, logo:"haut", slides:[{blocs:JSON.parse(JSON.stringify(BLOCS_CLOTURE))}]},
+  storyRelais: {nom:"Story relais · nouveau post", format:"story", theme:"rose", avion:true, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"Billets R1J", sous:"", echo:"non"},
+    {type:"texte", texte:"Priorité rétablie.", taille:"grand"},
+    {type:"pave", style:"blanc", titre:"", texte:"**Les surclassements payants passeront bel et bien après !**"},
+    {type:"bandeau", texte:"Voir la publication"}]}]},
+  /* Modèles conservés, remis dans la charte */
+  victoire: {nom:"MCPT4 · victoire UNAC", format:"carre", theme:"rose", avion:false, logo:"bas", slides:[{blocs:[
+    {type:"titre", titre:"MCPT4", sous:"Belle victoire de l’UNAC pour tous les PNC", echo:"oui"},
     {type:"texte", texte:"L’**UNAC** obtient suite au courrier envoyé à la Direction le 12 janvier pour tous les PNC l'évolution de la procédure MCPT4 : **vous n’avez plus besoin de monter au terrain.**", taille:"normal"},
     {type:"picto", picto:"refus-vol", texte:"Si vous refusez un vol,\n**vous n'avez plus à monter au terrain pointer**"},
     {type:"picto", picto:"telephone", texte:"Désormais, vous pouvez **appeler** le cadre de permanence pour activer le MCPT4 **jusqu’à J-2 18h**"},
-    {type:"carte", p1:"calendrier", t1:"**Pas de déstabilisation**\ndu planning", p2:"pieces", t2:"**Pas de retrait**\nde trentième"},
-    {type:"signature", texte:"Tous les jours, l’UNAC défend les PNC"}]}]},
-  alerte: {nom:"Alerte · fatigue", format:"portrait", theme:"nuit", avion:false, logo:"haut", flash:true, slides:[{blocs:[
-    {type:"etiquette", texte:"Alerte", style:"rouge"},
-    {type:"accroche", texte:"Rotations à rallonge, nuits écourtées…", taille:"grand"},
-    {type:"alerte", titre:"Fatigué·e ? Ne prenez aucun risque.", texte:"La sécurité des vols passe avant tout. **Si vous ne vous sentez pas en état de voler, déclarez-vous inapte** : c’est votre responsabilité de PNC."},
-    {type:"texte", texte:"Une pression, un refus, une remarque déplacée ? **Ne restez pas seul·e : prévenez immédiatement vos délégués UNAC.**", taille:"normal"},
-    {type:"bouton", texte:"Contactez-nous sur l’appli UNAC", style:"jaune", place:"gauche"}]}]},
-  saviez: {nom:"Le saviez-vous · hébergement", format:"carre", theme:"prune", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Le saviez-vous ?", style:"blanc"},
-    {type:"question", question:"Chambre bruyante, hôtel non conforme en escale : à qui le signaler ?", reponse:"À la **commission hébergement UNAC**. Chaque signalement envoyé depuis l’appli est étudié et **remonté à la Direction** lors des commissions."},
-    {type:"signature", texte:"L’UNAC, à vos côtés à chaque escale"}]}]},
-  mobilisation: {nom:"Mobilisation · story", format:"story", theme:"magenta", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Mobilisation", style:"jaune"},
-    {type:"titre", titre:"TOUS", sous:"concernés, tous mobilisés"},
-    {type:"accroche", texte:"Nos temps de repos ne sont pas une variable d’ajustement.", taille:"grand"},
-    {type:"etapes", texte:"**Informez-vous** sur le projet de la Direction\n**Parlez-en** à vos collègues en vol\n**Signez** la pétition UNAC\n**Rejoignez-nous** à la Cité PN", style:"coches"},
-    {type:"bouton", texte:"Je signe la pétition", style:"jaune", place:"centre"},
-    {type:"signature", texte:"Ensemble, on est plus forts"}]}]},
-  evenement: {nom:"Permanence · Cité PN", format:"portrait", theme:"bordeaux", avion:true, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Permanence", style:"contour"},
+    {type:"pave", style:"clair", titre:"", texte:"**Pas de déstabilisation** du planning, **pas de retrait** de trentième."}]}]},
+  avantapres: {nom:"Avant / Après · MCPT4", format:"carre", theme:"rose", avion:false, logo:"bas", slides:[{blocs:[
+    {type:"titre", titre:"MCPT4", sous:"Ce qui change grâce à l’UNAC", echo:"oui"},
+    {type:"avantapres", l1:"Avant", t1:"Refus de vol = **monter au terrain** pour pointer", l2:"Maintenant", t2:"Un **simple appel** au cadre de permanence, **jusqu’à J-2 18h**"}]}]},
+  evenement: {nom:"Permanence · Cité PN", format:"portrait", theme:"rose", avion:true, logo:"haut", slides:[{blocs:[
     {type:"accroche", texte:"Vos délégués UNAC vous reçoivent", taille:"grand"},
     {type:"date", jour:"Jeu", num:"26", mois:"Nov", infos:"**9h – 17h**, sans rendez-vous\n**Cité PN**, local UNAC\nPlanning, rémunération, hébergement : **toutes vos questions**"},
-    {type:"bouton", texte:"Passez nous voir !", style:"blanc", place:"gauche"}]}]},
-  avantapres: {nom:"Avant / Après · MCPT4", format:"carre", theme:"prune", avion:false, logo:"bas", slides:[{blocs:[
-    {type:"titre", titre:"MCPT4", sous:"Ce qui change grâce à l’UNAC"},
-    {type:"avantapres", l1:"Avant", t1:"Refus de vol = **monter au terrain** pour pointer", l2:"Maintenant", t2:"Un **simple appel** au cadre de permanence, **jusqu’à J-2 18h**"},
-    {type:"signature", texte:"Tous les jours, l’UNAC défend les PNC"}]}]},
-  tuto: {nom:"Mode d’emploi · signalement", format:"portrait", theme:"framboise", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Mode d’emploi", style:"blanc"},
-    {type:"accroche", texte:"Signaler un problème d’hébergement en **3 étapes**", taille:"grand"},
-    {type:"etapes", texte:"Ouvrez l’**appli UNAC**, rubrique hébergement\nIndiquez l’**escale**, l’hôtel et la date\nDécrivez le problème, **ajoutez une photo**", style:"relies"},
-    {type:"picto", picto:"appli", texte:"Vos délégués traitent le signalement et vous **tiennent informé·e**"},
-    {type:"bouton", texte:"J’ouvre l’appli UNAC", style:"blanc", place:"gauche"}]}]},
-  citation: {nom:"Prise de position", format:"carre", theme:"nuit", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"citation", texte:"Les PNC ont déjà beaucoup donné. **Nous ne signerons pas** un accord qui dégrade leurs conditions de travail.", auteur:"La section UNAC Air France"}]}]},
-  flash: {nom:"Info flash · plannings", format:"carre", theme:"magenta", avion:false, logo:"haut", flash:true, slides:[{blocs:[
-    {type:"etiquette", texte:"Info flash", style:"jaune"},
-    {type:"accroche", texte:"Plannings de décembre publiés", taille:"grand"},
-    {type:"picto", picto:"calendrier", texte:"**Vérifiez dès maintenant** vos jours OFF, vos réserves et vos rotations"},
-    {type:"bouton", texte:"Une anomalie ? Écrivez-nous", style:"blanc", place:"gauche"}]}]}
+    {type:"appli", titre:"Un doute, une question ?", texte:"Tchat appli UNAC · 24h/24, 7j/7"}]}]},
+  tuto: {nom:"Mode d’emploi · signalement", format:"portrait", theme:"gris", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"Hébergement", sous:"Signaler un problème en 3 étapes", echo:"non"},
+    {type:"etapes", texte:"Ouvrez l’**appli UNAC**, rubrique hébergement\nIndiquez l’**escale**, l’hôtel et la date\nDécrivez le problème, **ajoutez une photo**", style:"numeros"},
+    {type:"picto", picto:"appli", texte:"Vos délégués traitent le signalement et vous **tiennent informés**"},
+    {type:"appli", titre:"Un doute, une question ?", texte:"Tchat appli UNAC · 24h/24, 7j/7"}]}]},
+  r1jPostV2: {nom:"Alerte avec illustration · R1J", format:"portrait", theme:"rose", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"accroche", texte:"Payé en **J**, placé en **W** ou **Y** ?", taille:"grand"},
+    {type:"alerte", titre:"Déclassements sauvages", texte:"Vous êtes nombreux à perdre votre place en J alors que vous aviez **acquitté le tarif J**, parfois à la dernière minute avant l’embarquement."},
+    {type:"illustration", image:"declassement-cabine", taille:"petite", fond:"aucun", place:"debord"},
+    {type:"bandeau", texte:"Signalez-le sur l’appli UNAC"}]}]},
+  r1jStoryV2: {nom:"Story avec illustration · R1J", format:"story", theme:"rose", avion:false, logo:"haut", slides:[{blocs:[
+    {type:"titre", titre:"R1J", sous:"Stop aux déclassements sauvages", echo:"oui"},
+    {type:"accroche", texte:"Tarif J acquitté, place en W ou Y, parfois **à la dernière minute**.", taille:"petit"},
+    {type:"texte", texte:"Nous préparons un dossier pour la Direction. **Chaque témoignage compte.**", taille:"normal"},
+    {type:"illustration", image:"declassement-cabine", taille:"grande", fond:"aucun", place:"debord"},
+    {type:"bandeau", texte:"Envoyez vos remontées"}]}]}
 };
 Object.assign(MODELES, {
   hopRecrutement: {nom:"HOP! · Postes à pourvoir", section:"hop", format:"portrait", theme:"framboise", avion:false, logo:"bas", slides:[{blocs:[
@@ -516,57 +660,42 @@ MODELES.hopComCat = {nom:"HOP! · Com CAT PNC 7 juillet 2026", section:"hop", fo
     {type:"qr", url:"https://card.pm/unac-cfecgc/laure.desrentes", titre:"Sa carte de visite", texte:"Contact direct, numéro et mail"}]}
 ]};
 
-/* ---------- Déclassements R1J : 5 propositions ---------- */
-Object.assign(MODELES, {
-  r1jAlerte: {nom:"R1J · Alerte déclassements", format:"portrait", theme:"nuit", avion:false, logo:"haut", flash:true, slides:[{blocs:[
-    {type:"etiquette", texte:"Alerte R1J", style:"rouge"},
-    {type:"accroche", texte:"Payé en **J**, placé en **W** ou **Y** ?", taille:"grand"},
-    {type:"illustration", image:"declassement-cabine", taille:"petite", fond:"carte", place:"centre"},
-    {type:"alerte", titre:"Déclassements de dernière minute", texte:"Vous êtes nombreux à être déclassés de la J alors que vous aviez **acquitté le tarif J**, parfois juste avant l’embarquement."},
-    {type:"bouton", texte:"Signalez-le sur l’appli UNAC", style:"jaune", place:"gauche"}]}]},
-  r1jTemoignages: {nom:"R1J · Appel à témoignages", format:"portrait", theme:"framboise", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Appel à témoignages", style:"jaune"},
-    {type:"titre", titre:"R1J", sous:"Déclassé de la J ? Dites-le nous."},
-    {type:"illustration", image:"declassement-cabine", taille:"moyenne", fond:"aucun", place:"centre"},
-    {type:"etapes", texte:"**Date** et **numéro du vol**\nClasse **payée** et classe **obtenue**\n**Moment** du déclassement", style:"coches"},
-    {type:"bouton", texte:"Je témoigne sur l’appli UNAC", style:"jaune", place:"gauche"}]}]},
-  r1jSaviez: {nom:"R1J · Question / réponse", format:"portrait", theme:"prune", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"R1J", style:"blanc"},
-    {type:"question", question:"Vous avez payé votre R1J en J… et vous voyagez en W ou en Y ?", reponse:"Vous n’êtes pas seul·e. L’UNAC **constitue un dossier** pour faire **cesser cette pratique** auprès de la Direction : faites-nous remonter votre cas."},
-    {type:"illustration", image:"declassement-cabine", taille:"moyenne", fond:"aucun", place:"centre"}]}]},
-  r1jStory: {nom:"R1J · Story Instagram", format:"story", theme:"magenta", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Story · R1J", style:"jaune"},
-    {type:"titre", titre:"R1J", sous:"Stop aux déclassements sauvages"},
-    {type:"illustration", image:"declassement-cabine", taille:"grande", fond:"carte", place:"centre"},
-    {type:"accroche", texte:"Tarif J acquitté, place en W ou Y, parfois **à la dernière minute** avant l’embarquement.", taille:"petit"},
-    {type:"texte", texte:"Nous préparons un dossier pour la Direction. **Chaque témoignage compte.**", taille:"normal"},
-    {type:"bouton", texte:"Envoyez vos remontées", style:"jaune", place:"centre"},
-    {type:"signature", texte:"Tous les jours, l’UNAC défend les PNC"}]}]},
-  r1jDossier: {nom:"R1J · Ce que fait l’UNAC", format:"portrait", theme:"bordeaux", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"R1J · déclassements", style:"contour"},
-    {type:"accroche", texte:"De votre signalement **à la Direction**", taille:"grand"},
-    {type:"etapes", texte:"**Vous nous signalez** votre déclassement J → W ou Y\n**Nous rassemblons** les cas dans un dossier\n**Nous le portons** devant la Direction pour faire cesser cette pratique", style:"relies"},
-    {type:"illustration", image:"declassement-cabine", taille:"moyenne", fond:"carte", place:"centre"},
-    {type:"bouton", texte:"Votre cas compte : écrivez-nous", style:"blanc", place:"gauche"}]}]}
-});
-Object.assign(MODELES, {
-  r1jPostV2: {nom:"Alerte avec illustration · R1J", format:"portrait", theme:"nuit", avion:false, logo:"haut", flash:true, slides:[{blocs:[
-    {type:"etiquette", texte:"Alerte R1J", style:"rouge"},
-    {type:"accroche", texte:"Payé en **J**, placé en **W** ou **Y** ?", taille:"grand"},
-    {type:"alerte", titre:"Déclassements sauvages", texte:"Vous êtes nombreux à perdre votre place en J alors que vous aviez **acquitté le tarif J**, parfois à la dernière minute avant l’embarquement."},
-    {type:"illustration", image:"declassement-cabine", taille:"petite", fond:"aucun", place:"debord"},
-    {type:"bandeau", texte:"Signalez-le sur l’appli UNAC"}]}]},
-  r1jStoryV2: {nom:"Story avec illustration · R1J", format:"story", theme:"framboise", avion:false, logo:"haut", slides:[{blocs:[
-    {type:"etiquette", texte:"Alerte R1J", style:"jaune"},
-    {type:"titre", titre:"R1J", sous:"Stop aux déclassements sauvages"},
-    {type:"accroche", texte:"Tarif J acquitté, place en W ou Y, parfois **à la dernière minute**.", taille:"petit"},
-    {type:"texte", texte:"Nous préparons un dossier pour la Direction. **Chaque témoignage compte.**", taille:"normal"},
-    {type:"illustration", image:"declassement-cabine", taille:"grande", fond:"aucun", place:"debord"},
-    {type:"bandeau", texte:"Envoyez vos remontées"}]}]}
-});
 const MODELES_INFO = [
-  {k:"r1jPostV2", n:"Alerte avec illustration", cat:"Alerter", obj:"Encadré jaune, illustration en débord bas-droite, bandeau d’action gris. Exemple : déclassements R1J.", pour:["Pratique abusive à signaler","Appel aux remontées","Fil Facebook / Instagram"], eviter:["Story (utiliser le modèle story)","Bonne nouvelle"]},
+  /* La trame UNAC : 7 couvertures de rubrique */
+  {k:"info", n:"L’info (carrousel type)", cat:"Informer", obj:"La trame UNAC en 3 visuels : couverture rose, page de détail sur fond gris, clôture contacts. Exemple : billets R1J.",
+   pour:["Actualité, annonce","Réponse obtenue de la Direction","Sujet à détailler en 2 ou 3 visuels"], eviter:["Message d’une seule phrase (garder la couverture seule)"]},
+  {k:"avancee", n:"Avancée obtenue", cat:"Valoriser", obj:"Grand titre en écho, ancien chiffre barré, nouveau chiffre, pastille verte. Exemple : YVR en 4ON.",
+   pour:["Escale, rotation, barème amélioré","Résultat obtenu après vos remontées"], eviter:["Négociation encore en cours"]},
+  {k:"factuel", n:"#Factuel", cat:"Positionner", obj:"Rétablir un fait : extrait de source encadré, passage surligné, pavé d’info clé. Exemple : plan de flotte A220.",
+   pour:["Réponse à une fausse information","Discours comparé à un document"], eviter:["Source non vérifiée"]},
+  {k:"focus", n:"Focus sur…", cat:"Informer", obj:"Un sujet, un mot clé en titre Novotype géant sur dégradé magenta. Exemple : gestion des PAXI.",
+   pour:["Dossier de fond","Sujet à expliquer"], eviter:["Annonce urgente"]},
+  {k:"motMardi", n:"Le Mot du Mardi", cat:"Positionner", obj:"L’édito : bandeau titre rose, phrase forte, bandeau de conclusion, signature.",
+   pour:["Édito de la présidente","Prise de position du bureau"], eviter:["Information pratique"]},
+  {k:"aVosCotes", n:"À vos côtés", cat:"Informer", obj:"Accompagnement sur dégradé solennel : liste cochée, bloc appli. Exemple : arrêt maladie.",
+   pour:["Santé, arrêt, retraite","Situation difficile, sinistre"], eviter:["Polémique"]},
+  {k:"important", n:"Important", cat:"Alerter", obj:"« IMPORTANT » en jaune dans le bandeau, passage surligné, pastille « La suite » quand le sujet a déjà été publié.",
+   pour:["Mise en garde","Suite d’un dossier déjà publié"], eviter:["Information de routine (perte d’impact)"]},
+  /* Pages intérieures et clôture */
+  {k:"pageTexte", n:"Page texte", cat:"Carrousel", obj:"Bandeau titre rose, paragraphes, intertitre, encadré blanc.", pour:["Détail d’une annonce","Page 2 d’un carrousel"], eviter:["Plus de 4 paragraphes (couper en 2 pages)"]},
+  {k:"pointsCles", n:"Page points clés", cat:"Carrousel", obj:"Liste à flèches cerclées et bandeau de conclusion gris.", pour:["Ce qu’il faut retenir d’un accord","Mesures obtenues"], eviter:["Plus de 6 points"]},
+  {k:"chiffres", n:"Page chiffres clés", cat:"Carrousel", obj:"Chiffres en grand avec pastilles et lecture UNAC. Exemple : résultats T3.",
+   pour:["Résultats trimestriels","Données d’une ligne ou d’une escale","Salaires, primes, effectifs"], eviter:["Message sans chiffre clé"]},
+  {k:"calendrier", n:"Page calendrier", cat:"Carrousel", obj:"Frise de dates reliées, comme « Préférences planning ».", pour:["Dates de saisie, de publication","Étapes d’une procédure datée"], eviter:["Plus de 5 dates"]},
+  {k:"source", n:"Page source citée", cat:"Carrousel", obj:"Extrait d’un texte officiel encadré, passage surligné, lecture UNAC en pavé rose foncé.", pour:["Citer un accord, un courrier","Appuyer un #Factuel"], eviter:["Extrait de plus de 3 lignes"]},
+  {k:"cloture", n:"Clôture contacts", cat:"Carrousel", obj:"Dernier visuel de chaque carrousel : contacts de la Permanence et bloc appli UNAC.", pour:["Fin de carrousel"], eviter:[]},
+  {k:"storyRelais", n:"Story relais", cat:"Mobiliser", obj:"Annoncer un nouveau post en story, dans les zones sûres d’Instagram.", pour:["Story Instagram / Facebook"], eviter:["Fil Instagram (recadrage)"]},
+  /* Modèles conservés, remis dans la charte */
+  {k:"r1jPostV2", n:"Alerte avec illustration", cat:"Alerter", obj:"Bandeau jaune d’alerte, illustration en débord bas-droite, bandeau d’action gris. Exemple : déclassements R1J.", pour:["Pratique abusive à signaler","Appel aux remontées"], eviter:["Story (utiliser le modèle story)","Bonne nouvelle"]},
   {k:"r1jStoryV2", n:"Story avec illustration", cat:"Mobiliser", obj:"Grand titre, texte, illustration en débord et bandeau d’action, dans les zones sûres d’Instagram. Exemple : R1J.", pour:["Story Instagram / Facebook","Appel à témoignages"], eviter:["Fil Instagram (recadrage)"]},
+  {k:"victoire", n:"Victoire / acquis", cat:"Valoriser", obj:"Faire savoir un résultat obtenu par l’UNAC, pictos de l’appli à l’appui.",
+   pour:["Procédure améliorée","Réponse favorable de la Direction","Litige gagné"], eviter:["Négociation encore en cours"]},
+  {k:"avantapres", n:"Avant / Après", cat:"Valoriser", obj:"Montrer concrètement ce qui change.",
+   pour:["Nouvelle procédure","Évolution d’un accord","Nouveaux barèmes"], eviter:["Plus de deux points à comparer"]},
+  {k:"evenement", n:"Événement / permanence", cat:"Informer", obj:"Annoncer une date, une heure, un lieu.",
+   pour:["Permanence Cité PN","Stage retraite, formation","Réunion d’info"], eviter:["Contenu sans date précise"]},
+  {k:"tuto", n:"Mode d’emploi", cat:"Informer", obj:"Expliquer une démarche pas à pas.",
+   pour:["Démarche sur l’appli","Réclamation de paie","Déclaration d’incident"], eviter:["Plus de 5 étapes (faire une série de visuels)"]},
   {k:"testHeb", lien:"../test-hebergement/", n:"Test d’un nouvel hébergement", cat:"Informer", apercu:"../test-hebergement/apercu.png", obj:"Restituer le test d’un hôtel par la commission hébergement (outil dédié).",
    pour:["Nouvel hôtel testé en escale","Contre-visite après réclamations"], eviter:["Sujet sans lien avec l’hébergement"]},
   {k:"hopRecrutement", n:"HOP! · Recrutement délégué·es", cat:"Mobiliser", hop:1, obj:"Donner envie de rejoindre l’équipe UNAC HOP!.",
@@ -574,32 +703,7 @@ const MODELES_INFO = [
   {k:"hopComCat", n:"HOP! · Compte rendu de commission (carrousel)", cat:"Informer", hop:1, obj:"Restituer une commission en plusieurs visuels : chiffres, demandes UNAC, contact.",
    pour:["Com CAT, CSE, commission rotations","Bilan semestriel","Chiffres effectifs, réserves, absentéisme"], eviter:["Info urgente d’un seul message"]},
   {k:"hopPermanence", n:"HOP! · Permanence avec photo", cat:"Informer", hop:1, obj:"Annoncer une permanence et montrer qui accueille.",
-   pour:["Permanence salle PPV","Nouvelle déléguée, nouveau délégué","Réunion d’information"], eviter:["Contenu sans date précise"]},
-  {k:"r1jAlerte", n:"R1J · Alerte", cat:"Alerter", obj:"Signaler une pratique abusive et dire quoi faire.", pour:["Déclassements R1J","Pratique à faire cesser"], eviter:["Bonne nouvelle"]},
-  {k:"r1jTemoignages", n:"R1J · Appel à témoignages", cat:"Mobiliser", obj:"Recueillir des cas précis pour constituer un dossier.", pour:["Dossier à porter à la Direction","Collecte de cas"], eviter:["Simple information"]},
-  {k:"r1jSaviez", n:"R1J · Question / réponse", cat:"Informer", obj:"Parler directement au PNC concerné.", pour:["Situation vécue par beaucoup","Rappel d’une démarche"], eviter:["Texte long"]},
-  {k:"r1jStory", n:"R1J · Story Instagram", cat:"Mobiliser", obj:"La version story 9:16 du sujet, lisible en 3 secondes.", pour:["Story Instagram / Facebook"], eviter:["Fil Instagram (recadrage)"]},
-  {k:"r1jDossier", n:"R1J · Ce que fait l’UNAC", cat:"Positionner", obj:"Montrer le parcours d’un signalement jusqu’à la Direction.", pour:["Expliquer l’action syndicale","Rassurer, engager"], eviter:["Annonce urgente"]},
-  {k:"victoire", n:"Victoire / acquis", cat:"Valoriser", obj:"Faire savoir un résultat obtenu par l’UNAC.",
-   pour:["Procédure améliorée","Réponse favorable de la Direction","Accord ou avenant obtenu","Litige gagné"], eviter:["Négociation encore en cours","Sujet qui divise les PNC"]},
-  {k:"chiffres", n:"Décryptage chiffré", cat:"Informer", obj:"Mettre des chiffres en perspective et donner la lecture UNAC.",
-   pour:["Résultats trimestriels","Données d’une ligne ou d’une escale","Bilan de CSE","Salaires, primes, effectifs"], eviter:["Message sans chiffre clé","Annonce urgente"]},
-  {k:"alerte", n:"Alerte / vigilance", cat:"Alerter", obj:"Mettre en garde et dire quoi faire tout de suite.",
-   pour:["Sécurité, fatigue","Pratique managériale abusive","Risque sur la paie ou le planning","Arnaque, faux mail"], eviter:["Bonne nouvelle","Information de routine (perte d’impact)"]},
-  {k:"saviez", n:"Le saviez-vous ?", cat:"Informer", obj:"Rappeler un droit ou un service méconnu.",
-   pour:["Droit peu connu","Service UNAC (appli, commission)","Règle de l’AC PNC","Démarche RH"], eviter:["Sujet polémique","Annonce datée"]},
-  {k:"mobilisation", n:"Mobilisation", cat:"Mobiliser", obj:"Faire agir : signer, venir, partager.",
-   pour:["Pétition","Rassemblement, consultation","Appel à témoignages","Campagne d’adhésion"], eviter:["Simple information","Sujet sans action demandée"]},
-  {k:"evenement", n:"Événement / permanence", cat:"Informer", obj:"Annoncer une date, une heure, un lieu.",
-   pour:["Permanence Cité PN","Stage retraite, formation","Assemblée, réunion d’info","Élections"], eviter:["Contenu sans date précise"]},
-  {k:"avantapres", n:"Avant / Après", cat:"Valoriser", obj:"Montrer concrètement ce qui change.",
-   pour:["Nouvelle procédure","Évolution d’un accord","Comparaison d’une proposition Direction","Nouveaux barèmes"], eviter:["Plus de deux points à comparer","Changement encore hypothétique"]},
-  {k:"tuto", n:"Mode d’emploi", cat:"Informer", obj:"Expliquer une démarche pas à pas.",
-   pour:["Démarche sur l’appli","Réclamation de paie","Déclaration d’incident","Demande de congés, temps partiel"], eviter:["Plus de 5 étapes (faire une série de visuels)"]},
-  {k:"citation", n:"Prise de position", cat:"Positionner", obj:"Affirmer la ligne de l’UNAC en une phrase forte.",
-   pour:["Réaction à une annonce","Refus de signature","Déclaration en CSE","Message du bureau"], eviter:["Information pratique","Texte long"]},
-  {k:"flash", n:"Info flash", cat:"Alerter", obj:"Relayer vite une info courte.",
-   pour:["Publication des plannings","Changement de dernière minute","Grève, perturbation","Rappel de date limite"], eviter:["Analyse de fond","Sujet non urgent"]}
+   pour:["Permanence salle PPV","Nouvelle déléguée, nouveau délégué","Réunion d’information"], eviter:["Contenu sans date précise"]}
 ];
 const BANNIERES = {
   "exploitation-mc": {nom:"Bon à savoir · Exploitation MC", largeur:1598, hauteur:640, style:"mc", intro:"Bon à savoir", texte:"Exploitation", sous:"MC"},
@@ -608,8 +712,8 @@ const BANNIERES = {
   info: {nom:"Info", largeur:960, hauteur:415, style:"rose ban-rose-info", intro:"", texte:"INFO", sous:""},
   "plannings-dda": {nom:"Bon à savoir · Plannings et DDA", largeur:1811, hauteur:640, style:"bleu", intro:"Bon à savoir", texte:"Plannings et DDA", sous:""}
 };
-const CATS = ["Tous","Bannières","Informer","Alerter","Mobiliser","Valoriser","Positionner"];
-MODELES_INFO.unshift(...Object.entries(BANNIERES).map(([cle, banniere]) => {
+const CATS = ["Tous","Informer","Alerter","Valoriser","Positionner","Mobiliser","Carrousel","Bannières"];
+MODELES_INFO.push(...Object.entries(BANNIERES).map(([cle, banniere]) => {
   const k = "banniere-" + cle;
   MODELES[k] = {nom:banniere.nom, section:"af", format:"banniere", theme:"nuit", avion:false,
     slides:[{blocs:[{type:"banniere", visuel:cle}]}]};
@@ -620,17 +724,29 @@ MODELES_INFO.unshift(...Object.entries(BANNIERES).map(([cle, banniere]) => {
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,9);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const riche = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\^(\w+)/g, "<sup>$1</sup>").replace(/\n/g, "<br>");
+// **gras**, ++gras rose++, ==surligné jaune==, 3^e ; espaces insécables avant ! ? ; : » et après « (typographie française)
+const riche = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\+\+(.+?)\+\+/g, '<b class="rs">$1</b>').replace(/==(.+?)==/g, "<mark>$1</mark>")
+  .replace(/\^(\w+)/g, "<sup>$1</sup>").replace(/ ([!?;:»])/g, "&nbsp;$1").replace(/« /g, "«&nbsp;").replace(/\n/g, "<br>");
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2600); }
 const IMG = "../commun/img/";
-const SECTIONS = {af:{nom:"Air France", logo:"logo-unac-blanc.png"}, hop:{nom:"HOP!", logo:"logo-unac-hop-blanc.png"}};
+const SECTIONS = {af:{nom:"Air France", logo:"logo-unac-blanc.png", logoCouleur:"logo-unac-couleur.png"}, hop:{nom:"HOP!", logo:"logo-unac-hop-blanc.png", logoCouleur:"logo-unac-hop-couleur.png"}};
 const SECTION_URL = ({hop:"hop", af:"af"})[new URLSearchParams(location.search).get("section")] || null;
 let SECTION_DEF = SECTION_URL || (localStorage.getItem("chrono:section") === "hop" ? "hop" : "af");
 if(SECTION_URL) try{ localStorage.setItem("chrono:section", SECTION_URL); }catch(e){}
 const FORMATS = {carre:{nom:"Carré 1:1", w:1080, h:1080}, portrait:{nom:"Portrait 4:5", w:1080, h:1350}, story:{nom:"Story 9:16", w:1080, h:1920}, banniere:{nom:"Bannière horizontale", w:1080, h:450}};
-const THEMES = {prune:{nom:"Prune", bg:"#A54067"}, framboise:{nom:"Framboise", bg:"#CF3473"}, bordeaux:{nom:"Bordeaux", bg:"#6E1F44"}, magenta:{nom:"Magenta", bg:"#C2286A"}, nuit:{nom:"Nuit", bg:"#3A1530"}};
+// Fonds de la charte (DA de Yanis). acc = couleur d'accent sur fond blanc ; clair = texte foncé.
+const THEMES = {
+  rose:{nom:"Rose UNAC", bg:"#B33866", acc:"#B33866"},
+  gris:{nom:"Gris clair", bg:"#EBEBEB", acc:"#B33866", clair:true},
+  magenta:{nom:"Dégradé magenta", bg:"linear-gradient(200deg,#7A2A4E 0%,#A3285C 45%,#C2306E 100%)", acc:"#A3285C"},
+  solennel:{nom:"Dégradé solennel", bg:"radial-gradient(circle at 50% 42%,#A6446B 0%,#7A2A4E 50%,#4F1530 100%)", acc:"#7A2A4E"}
+};
+// Anciens fonds de Chrono’ (hors charte) : les brouillons qui les utilisent s'ouvrent sur le fond le plus proche
+const THEMES_ANCIENS = {prune:"rose", framboise:"rose", bordeaux:"solennel", nuit:"solennel"};
+const cleTheme = k => THEMES[k] ? k : (THEMES_ANCIENS[k] || "rose");
+function normaliser(d){ if(!d) return d; d.theme = cleTheme(d.theme); (d.slides||[]).forEach(s => { if(s.theme) s.theme = THEMES[s.theme] || THEMES_ANCIENS[s.theme] ? cleTheme(s.theme) : ""; }); delete d.flash; return d; }
 const PICTOS = {"refus-vol":"Refus de vol", telephone:"Téléphone", calendrier:"Planning", pieces:"Rémunération", appli:"Appli", factures:"Documents", lit:"Repos / lit", etranger:"Étranger", fonds:"Santé / fonds", reclamation:"Réclamation", elus:"Élu.es"};
-const AIDE = "<code>**gras**</code> · <code>3^e</code> pour l'exposant · retour à la ligne conservé";
+const AIDE = "<code>**gras**</code> · <code>++gras rose++</code> · <code>==surligné==</code> · <code>3^e</code> pour l'exposant · retour à la ligne conservé";
 
 function formatDoc(d){
   const format = FORMATS[d.format];
@@ -662,29 +778,51 @@ function renduBanniere(bloc, classe){
 }
 const TYPES = {
   banniere:{nom:"Bannière UNAC", champs:[["visuel","Visuel","select",{"":"Choisir une bannière",...Object.fromEntries(Object.entries(BANNIERES).map(([k,b])=>[k,b.nom]))}],["intro","Surtitre","text"],["texte","Titre de la bannière","area"],["sous","Complément ou réseau","text"]]},
-  titre:   {nom:"Grand titre (avec écho)", champs:[["titre","Titre","text"],["sous","Sous-titre","text"]]},
-  accroche:{nom:"Accroche en italique", champs:[["texte","Texte","area"],["taille","Taille","select",{grand:"Grande",petit:"Moyenne"}]]},
-  chiffre: {nom:"Chiffre clé + pastille", champs:[["libelle","Libellé","text","Recettes à"],["valeur","Valeur en gras","text"],["badge","Pastille (ex. +5%, vide = aucune)","text"],["couleur","Couleur de la pastille","select",{vert:"Vert (hausse)",rouge:"Rouge (baisse)",blanc:"Blanche"}]]},
+  entete:  {nom:"Bandeau titre rose (en haut)", champs:[["sous","Ligne au-dessus (ex. Le Mot du Mardi **#133**)","text"],["titre","Titre","area"],["mot","Mot en jaune en bas du bandeau (ex. Important)","text"]]},
+  titre:   {nom:"Grand titre", champs:[["titre","Titre","text"],["sous","Sous-titre","text"],["echo","Écho en transparence","select",{oui:"Avec écho (titre court)",non:"Sans écho"}]]},
+  titreSection:{nom:"Titre de section (Novotype)", champs:[["texte","Titre (**mot clé** en Medium)","area"],["taille","Taille","select",{grand:"Grand",geant:"Mot clé géant"}],["couleur","Couleur","select",{texte:"Couleur du texte",rose:"Rose",jaune:"Jaune"}],["place","Alignement","select",{gauche:"À gauche",centre:"Centré"}]]},
+  accroche:{nom:"Accroche", champs:[["texte","Texte","area"],["taille","Taille","select",{grand:"Grande",petit:"Moyenne"}]]},
   texte:   {nom:"Texte", champs:[["texte","Texte","area"],["taille","Taille","select",{normal:"Normale",grand:"Grande"}]]},
+  intertitre:{nom:"Intertitre (onglet)", champs:[["texte","Intertitre","text","Quel calendrier ?"]]},
+  chiffre: {nom:"Chiffre clé + pastille", champs:[["libelle","Libellé","text","Recettes à"],["valeur","Valeur en gras","text"],["badge","Pastille (ex. +5%, vide = aucune)","text"],["couleur","Couleur de la pastille","select",{vert:"Vert (hausse)",rouge:"Bordeaux (baisse)",blanc:"Blanche"}]]},
+  evolution:{nom:"Avant → après (chiffre barré)", champs:[["avant","Avant (barré)","text","3ON"],["apres","Après","text","4ON"],["badge","Pastille (ex. +1, vide = aucune)","text"],["couleur","Couleur de la pastille","select",{vert:"Vert (hausse)",rouge:"Bordeaux (baisse)",blanc:"Blanche"}]]},
+  pave:    {nom:"Pavé d'information (pleine largeur)", champs:[["style","Style","select",{fonce:"Rose foncé : l'info clé",clair:"Rose clair",blanc:"Encadré blanc",vert:"Vert : avancée obtenue",bordeaux:"Bordeaux : bon à savoir"}],["titre","Petit titre (facultatif)","text"],["texte","Texte","area"]]},
   picto:   {nom:"Picto + texte", champs:[["picto","Picto","picto"],["texte","Texte","area"]]},
-  carte:   {nom:"Carte blanche (2 points)", champs:[["p1","Point 1 : picto","picto"],["t1","Point 1 : texte","area"],["p2","Point 2 : picto","picto"],["t2","Point 2 : texte","area"]]},
-  conclusion:{nom:"Bandeau de conclusion (gris)", champs:[["texte","Texte","area"]]},
-  signature:{nom:"Signature en bas", champs:[["texte","Texte","text","Tous les jours, l'UNAC défend les PNC"]]},
-  etiquette:{nom:"Étiquette (ALERTE, INFO FLASH…)", champs:[["texte","Texte","text","Info flash"],["style","Couleur","select",{blanc:"Blanche",jaune:"Jaune",rouge:"Rouge",contour:"Contour blanc"}]]},
-  alerte:  {nom:"Encadré d'alerte (jaune)", champs:[["titre","Titre","text","Attention"],["texte","Texte","area"]]},
-  question:{nom:"Question / réponse (Le saviez-vous ?)", champs:[["question","Question","area"],["reponse","Réponse (bulle blanche)","area"]]},
-  date:    {nom:"Date d'événement + infos", champs:[["jour","Jour (ex. JEU)","text"],["num","Numéro du jour","text"],["mois","Mois (ex. NOV)","text"],["infos","Infos (une par ligne : heure, lieu…)","area"]]},
-  avantapres:{nom:"Avant / Après", champs:[["l1","Étiquette gauche","text","Avant"],["t1","Texte gauche","area"],["l2","Étiquette droite","text","Maintenant"],["t2","Texte droite","area"]]},
-  etapes:  {nom:"Liste d'étapes", champs:[["texte","Étapes (une par ligne)","area"],["style","Repères","select",{numeros:"Numéros 1, 2, 3",relies:"Numéros reliés",coches:"Coches vertes ✓",fleches:"Flèches →"}]]},
-  citation:{nom:"Citation / prise de position", champs:[["texte","Citation","area"],["auteur","Auteur","text","La section UNAC Air France"]]},
+  etapes:  {nom:"Liste", champs:[["texte","Une ligne par point","area"],["style","Repères","select",{fleches:"Flèches cerclées",coches:"Coches cerclées",numeros:"Numéros 1, 2, 3",relies:"Frise de dates (points reliés)"}]]},
+  citation:{nom:"Source citée (extrait encadré)", champs:[["texte","Extrait (==passage surligné==)","area"],["auteur","Source et date","text"]]},
+  conclusion:{nom:"Bandeau de conclusion", champs:[["texte","Texte","area"]]},
+  alerte:  {nom:"Bandeau d'alerte (jaune)", champs:[["titre","Titre","text","Attention"],["texte","Texte","area"]]},
+  date:    {nom:"Date d'événement + infos", champs:[["jour","Jour (ex. Jeu)","text"],["num","Numéro du jour","text"],["mois","Mois (ex. Nov)","text"],["infos","Infos (une par ligne : heure, lieu…)","area"]]},
+  avantapres:{nom:"Avant / Après (2 colonnes)", champs:[["l1","Titre gauche","text","Avant"],["t1","Texte gauche","area"],["l2","Titre droite","text","Maintenant"],["t2","Texte droite","area"]]},
   illustration:{nom:"Illustration", champs:[["image","Illustration","image"],["taille","Taille","select",{moyenne:"Moyenne",grande:"Grande",petite:"Petite",pleine:"Pleine largeur"}],["fond","Fond","select",{aucun:"Sans fond",carte:"Carte blanche arrondie",disque:"Disque clair"}],["place","Position","select",{centre:"Centrée",gauche:"À gauche",droite:"À droite",debord:"En débord, bas droite"}]]},
-  bandeau: {nom:"Bandeau d'action en bas (gris)", champs:[["texte","Texte","text","Envoyez vos remontées"]]},
-  portrait:{nom:"Portrait (photo ronde + nom)", champs:[["photo","Photo","photo"],["role","Fonction (au-dessus du nom)","text","Votre déléguée syndicale"],["nom","Prénom Nom","text"],["texte","Phrase (en italique)","text","à votre écoute"]]},
+  portrait:{nom:"Portrait (photo ronde + nom)", champs:[["photo","Photo","photo"],["role","Fonction (au-dessus du nom)","text","Votre déléguée syndicale"],["nom","Prénom Nom","text"],["texte","Phrase","text","à votre écoute"]]},
   qr:      {nom:"QR code + texte", champs:[["url","Lien du QR code (https://…)","text"],["titre","Titre à côté","text"],["texte","Texte à côté","area"]]},
-  bouton:  {nom:"Bouton d'appel à l'action", champs:[["texte","Texte du bouton","text"],["style","Couleur","select",{blanc:"Blanc",jaune:"Jaune"}],["place","Position","select",{gauche:"À gauche",centre:"Centré"}]]},
-  espace:  {nom:"Espace", champs:[]}
+  contacts:{nom:"Contacts de la Permanence", champs:[["lignes","Une ligne par contact (téléphone, mail, appli…)","area","++La Permanence++ vous accueille 7/7J · Cité PN, 2e étage, ascenseurs rouges\n**01 41 56 40 76 / 77**\nWhatsApp **06 71 00 77 80**\n**permanence@unac.asso.fr**"]]},
+  bandeau: {nom:"Bandeau d'action en bas (gris)", champs:[["texte","Texte","text","Envoyez vos remontées"]]},
+  appli:   {nom:"Bloc final appli UNAC", champs:[["titre","Titre","text","Un doute, une question ?"],["texte","Texte","text","Tchat appli UNAC · 24h/24, 7j/7"]]},
+  signature:{nom:"Signature en bas", champs:[["texte","Texte","text","Tous les jours, l'UNAC défend les PNC"]]},
+  espace:  {nom:"Espace", champs:[]},
+  // Hors charte (étiquettes au-dessus des titres, bulles, petites cartes, boutons) : plus proposés, mais toujours affichés dans les anciens brouillons
+  etiquette:{nom:"Étiquette (retirée de la charte)", cache:1, champs:[["texte","Texte","text","Info"],["style","Couleur","select",{blanc:"Blanche",jaune:"Jaune",rouge:"Bordeaux",contour:"Contour"}]]},
+  question:{nom:"Question / réponse (retirée de la charte)", cache:1, champs:[["question","Question","area"],["reponse","Réponse","area"]]},
+  carte:   {nom:"Carte 2 points (retirée de la charte)", cache:1, champs:[["p1","Point 1 : picto","picto"],["t1","Point 1 : texte","area"],["p2","Point 2 : picto","picto"],["t2","Point 2 : texte","area"]]},
+  bouton:  {nom:"Bouton (retiré de la charte)", cache:1, champs:[["texte","Texte du bouton","text"],["style","Couleur","select",{blanc:"Blanc",jaune:"Jaune"}],["place","Position","select",{gauche:"À gauche",centre:"Centré"}]]}
 };
-const ALERTE_SVG = `<svg viewBox="0 0 100 100"><path d="M50 6 96 90H4Z" fill="#2B1225"/><path d="M50 22 83 82H17Z" fill="#FFD23F"/><rect x="45" y="40" width="10" height="24" rx="4" fill="#2B1225"/><circle cx="50" cy="72" r="5.5" fill="#2B1225"/></svg>`;
+// Gyrophare au trait, comme l'encadré jaune « Expérimentations produit » de Yanis
+const ALERTE_SVG = `<svg viewBox="0 0 64 64" fill="none" stroke="#2B2B30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 44V32a12 12 0 0 1 24 0v12Z" fill="#2B2B30"/><rect x="14" y="44" width="36" height="8" rx="2" fill="#2B2B30"/><path d="M32 6v7M13 14l5 5M51 14l-5 5M6 31h6M52 31h6"/></svg>`;
+// Flèche et coche cerclées au trait (repères des visuels de Yanis)
+const CERCLE_FLECHE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h8.5"/><path d="M12.5 8l4 4-4 4"/></svg>`;
+const CERCLE_COCHE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-4.2-7.3"/><path d="M8 12.2l3 3L17.5 8.5"/></svg>`;
+const GRANDE_FLECHE = `<svg viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h40"/><path d="M32 5l12 11-12 11"/></svg>`;
+const ICONES = {
+  lieu:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+  tel:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 5.1 5.1l1.4-2.3L19 13.5V17a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>`,
+  bulle:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg>`,
+  mail:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>`,
+  appli:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>`
+};
+// Picto d'une ligne de contacts, deviné d'après son contenu
+const iconeContact = l => /@/.test(l) ? ICONES.mail : /whatsapp|tchat|chat/i.test(l) ? ICONES.bulle : /appli/i.test(l) ? ICONES.appli : /\d{2}[\s.]?\d{2}[\s.]?\d{2}/.test(l) ? ICONES.tel : ICONES.lieu;
 const FLECHE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 function qrSVG(url){
   url = String(url||"").trim(); if(!url || !window.qrcode) return "";
@@ -702,30 +840,40 @@ function imagePicto(valeur){
 // Banque d'illustrations UNAC (fond transparent) ; une illustration importée est gardée telle quelle
 const ILLUS = {"declassement-cabine":"Passagère et hôtesse en cabine"};
 const illuSrc = v => !v ? "" : /^data:image\//.test(v) ? v : (ILLUS[v] ? `${IMG}illustrations/${v}.png` : "");
+const pastille = (badge, couleur) => badge ? `<div class="badge ${esc(couleur||"vert")}"><span>${esc(badge)}</span></div>` : "";
 function blocHTML(b){
   switch(b.type){
     case "banniere": return renduBanniere(b, "bloc-banniere");
-    case "titre": return `<div class="gt"><div class="g" aria-hidden="true">${esc(b.titre)}</div><h1>${esc(b.titre)}</h1>${b.sous ? `<p>${riche(b.sous)}</p>` : ""}</div>`;
+    case "titre": { const t = esc(b.titre);
+      return b.echo === "non" ? `<div class="gt sans"><h1>${t}</h1>${b.sous ? `<p>${riche(b.sous)}</p>` : ""}</div>`
+        : `<div class="gt" style="--dec:-${(0.23*Math.max(2,String(b.titre||"").length)).toFixed(2)}em"><h1><span class="m">${t}</span><span class="e" aria-hidden="true">${t}</span><span class="e" aria-hidden="true">${t}</span></h1>${b.sous ? `<p>${riche(b.sous)}</p>` : ""}</div>`; }
+    case "entete": return `<div class="ent ${b.mot ? "avec-mot" : ""}">${b.sous ? `<p class="es">${riche(b.sous)}</p>` : ""}${b.titre ? `<h2>${riche(b.titre)}</h2>` : ""}${b.mot ? `<div class="em">${esc(b.mot)}</div>` : ""}</div>`;
+    case "titreSection": return `<p class="ts ${b.taille === "geant" ? "geant" : ""} ${esc(b.couleur||"texte")} ${b.place === "centre" ? "centre" : ""}">${riche(b.texte)}</p>`;
     case "accroche": return `<p class="acc ${b.taille === "petit" ? "petit" : ""}">${riche(b.texte)}</p>`;
-    case "chiffre": return `<div class="fig"><div class="t">${riche(b.libelle)} <b>${riche(b.valeur)}</b></div>${b.badge ? `<div class="badge ${esc(b.couleur||"vert")}"><span>${esc(b.badge)}</span></div>` : ""}</div>`;
+    case "chiffre": return `<div class="fig"><div class="t">${riche(b.libelle)} <b>${riche(b.valeur)}</b></div>${pastille(b.badge, b.couleur)}</div>`;
+    case "evolution": return `<div class="evo"><span class="av">${esc(b.avant)}</span>${GRANDE_FLECHE}<span class="ap2">${esc(b.apres)}</span>${pastille(b.badge, b.couleur)}</div>`;
     case "texte": return `<p class="tx ${b.taille === "grand" ? "grand" : ""}">${riche(b.texte)}</p>`;
+    case "intertitre": return `<div class="itt">${riche(b.texte)}</div>`;
+    case "pave": return `<div class="pave ${esc(b.style||"fonce")}">${b.titre ? `<h4>${riche(b.titre)}</h4>` : ""}<p>${riche(b.texte)}</p></div>`;
     case "picto": return `<div class="lig">${imagePicto(b.picto)}<p class="tx">${riche(b.texte)}</p></div>`;
     case "carte": return `<div class="carte">${[[b.p1,b.t1],[b.p2,b.t2]].filter(([p,t]) => p || (t||"").trim()).map(([p,t]) => `<div class="it">${imagePicto(p)}<p>${riche(t)}</p></div>`).join("")}</div>`;
     case "conclusion": return `<div class="concl"><p>${riche(b.texte)}</p></div>`;
     case "signature": return `<p class="sign">${riche(b.texte)}</p>`;
     case "espace": return `<div class="esp"></div>`;
-    case "etiquette": return `<div class="etq ${esc(b.style||"blanc")}">${b.style === "rouge" || b.style === "jaune" ? "<i></i>" : ""}${esc(b.texte)}</div>`;
+    case "etiquette": return `<div class="etq ${esc(b.style||"blanc")}">${esc(b.texte)}</div>`;
     case "alerte": return `<div class="alr">${ALERTE_SVG}<div>${b.titre ? `<h3>${riche(b.titre)}</h3>` : ""}<p>${riche(b.texte)}</p></div></div>`;
     case "question": return `<div class="qr"><p class="q">${riche(b.question)}</p>${(b.reponse||"").trim() ? `<div class="r">${riche(b.reponse)}</div>` : ""}</div>`;
     case "date": return `<div class="dat"><div class="cal"><div class="j">${esc(b.jour)}</div><div class="n">${esc(b.num)}</div><div class="m">${esc(b.mois)}</div></div><div class="inf">${lignes(b.infos).map(l => `<div><span>${riche(l)}</span></div>`).join("")}</div></div>`;
     case "avantapres": return `<div class="ap"><div class="av"><div class="lb">${esc(b.l1)}</div><p>${riche(b.t1)}</p></div><div class="apr"><div class="lb">${esc(b.l2)}</div><p>${riche(b.t2)}</p></div></div>`;
-    case "etapes": { const st = b.style || "numeros"; return `<ol class="eta ${st}">${lignes(b.texte).map((l,i) => `<li><span>${st === "coches" ? "✓" : st === "fleches" ? FLECHE_SVG : i+1}</span><div>${riche(l)}</div></li>`).join("")}</ol>`; }
-    case "citation": return `<div class="cit"><p>${riche(b.texte)}</p>${b.auteur ? `<div class="au">${esc(b.auteur)}</div>` : ""}</div>`;
+    case "etapes": { const st = b.style || "numeros"; return `<ol class="eta ${st}">${lignes(b.texte).map((l,i) => `<li><span>${st === "coches" ? CERCLE_COCHE : st === "fleches" ? CERCLE_FLECHE : st === "relies" ? "" : i+1}</span><div>${riche(l)}</div></li>`).join("")}</ol>`; }
+    case "citation": return `<div class="cit"><div class="ext"><p>${riche(b.texte)}</p></div>${b.auteur ? `<div class="au">${esc(b.auteur)}</div>` : ""}</div>`;
     case "illustration": { const src = illuSrc(b.image); return src ? `<div class="illu ${esc(b.taille||"moyenne")} f-${esc(b.fond||"aucun")} ${esc(b.place||"centre")}"><img src="${esc(src)}" alt=""></div>` : ""; }
-    case "bandeau": return `<div class="bandeau-bas"><span>${riche(b.texte)}</span>${FLECHE_SVG}</div>`;
+    case "bandeau": return `<div class="bandeau-bas"><span>${riche(b.texte)}</span>${CERCLE_FLECHE}</div>`;
     case "portrait": return `<div class="por">${b.photo ? `<div class="ph"><img src="${esc(b.photo)}" alt=""></div>` : ""}<div class="pt">${b.role ? `<span class="ro">${esc(b.role)}</span>` : ""}${b.nom ? `<b>${esc(b.nom)}</b>` : ""}${b.texte ? `<i>${riche(b.texte)}</i>` : ""}</div></div>`;
     case "qr": return `<div class="qrb">${qrSVG(b.url)}<div class="qt">${b.titre ? `<b>${riche(b.titre)}</b>` : ""}${b.texte ? `<p>${riche(b.texte)}</p>` : ""}</div></div>`;
-    case "bouton": return `<div class="cta ${b.style === "jaune" ? "jaune" : ""} ${b.place === "centre" ? "centre" : ""}">${esc(b.texte)}${FLECHE_SVG}</div>`;
+    case "contacts": return `<div class="ctc">${lignes(b.lignes).map(l => { const [a, ...r] = l.split(" · "); return `<div>${iconeContact(l)}<span>${riche(a)}${r.length ? `<small>${riche(r.join(" · "))}</small>` : ""}</span></div>`; }).join("")}</div>`;
+    case "appli": return `<div class="appli">${ICONES.appli}<div><b>${riche(b.titre)}</b><span>${riche(b.texte)}</span></div></div>`;
+    case "bouton": return `<div class="cta ${b.style === "jaune" ? "jaune" : ""} ${b.place === "centre" ? "centre" : ""}">${esc(b.texte)}${CERCLE_FLECHE}</div>`;
   }
   return "";
 }
@@ -736,13 +884,13 @@ const DOCS_KEY = "chrono:docs", CUR_KEY = "chrono:current";
 let DOCS = {}, S = null;
 function nouveauBloc(type){ const b = {id:uid(), type}; TYPES[type].champs.forEach(([k,,ty,def]) => { b[k] = ty === "select" ? Object.keys(def)[0] : (typeof def === "string" ? def : ""); }); return b; }
 function nouvelleSlide(){ return {id:uid(), blocs:[nouveauBloc("accroche"), nouveauBloc("texte")]}; }
-function blank(){ return {v:1, id:uid(), statut:"brouillon", cree:Date.now(), maj:Date.now(), nom:"", format:"carre", theme:"prune", avion:true, logo:"haut", section:SECTION_DEF, slides:[nouvelleSlide()]}; }
+function blank(){ return {v:1, id:uid(), statut:"brouillon", cree:Date.now(), maj:Date.now(), nom:"", format:"portrait", theme:"rose", avion:true, logo:"haut", section:SECTION_DEF, slides:[nouvelleSlide()]}; }
 function hasContent(d){ return d.slides.some(s => s.blocs.some(b => !blocVide(b))); }
 function persist(){ try{ localStorage.setItem(DOCS_KEY, JSON.stringify(DOCS)); localStorage.setItem(CUR_KEY, S.id); }catch(e){ toast("Mémoire de l'appareil pleine"); } }
 let saveT = null;
 function save(){ if(S.statut === "publie") return; S.maj = Date.now(); DOCS[S.id] = S; clearTimeout(saveT); saveT = setTimeout(persist, 300); }
 function changed(structural){ save(); if(structural) renderForm(); schedulePreview(); }
-function openDoc(d){ if(S && S !== d && S.statut === "brouillon" && !hasContent(S)) delete DOCS[S.id]; S = d; DOCS[d.id] = d; persist(); document.body.classList.toggle("ro", S.statut === "publie"); renderForm(); renderPreview(); }
+function openDoc(d){ normaliser(d); if(S && S !== d && S.statut === "brouillon" && !hasContent(S)) delete DOCS[S.id]; S = d; DOCS[d.id] = d; persist(); document.body.classList.toggle("ro", S.statut === "publie"); renderForm(); renderPreview(); }
 function latestDraft(){ return Object.values(DOCS).filter(d => d.statut === "brouillon").sort((a,b) => b.maj - a.maj)[0]; }
 function copyToDraft(d){ const c = JSON.parse(JSON.stringify(d)); Object.assign(c, {id:uid(), statut:"brouillon", cree:Date.now(), maj:Date.now()}); delete c.publieLe; openDoc(c); toast("Brouillon créé à partir de ce post"); }
 const nomPost = d => d.nom || (d.slides[0].blocs.map(b => b.titre || b.valeur || b.texte || "").find(x => x.trim()) || "Post sans titre").replace(/\*\*/g,"").replace(/\n/g," ").slice(0, 60);
@@ -772,16 +920,18 @@ function renderForm(){
     <label class="f">Format</label><div class="seg2">${Object.entries(FORMATS).map(([k,o]) => `<button data-set="format" data-v="${k}" class="${S.format===k?"on":""}">${o.nom}</button>`).join("")}</div>
     <label class="f">Couleur de fond</label><div class="seg2">${Object.entries(THEMES).map(([k,o]) => `<button data-set="theme" data-v="${k}" class="${S.theme===k?"on":""}"><span class="sw" style="background:${o.bg}"></span>${o.nom}</button>`).join("")}</div>
     <label class="f">Logo UNAC</label><div class="seg2"><button data-set="logo" data-v="haut" class="${S.logo==="haut"?"on":""}">En haut à droite</button><button data-set="logo" data-v="bas" class="${S.logo==="bas"?"on":""}">En bas à droite</button></div>
-    <label class="chk" style="margin-top:10px"><input type="checkbox" data-k="avion" ${S.avion?"checked":""}> Nez d'avion en haut à gauche</label>
-    <label class="chk"><input type="checkbox" data-k="flash" ${S.flash?"checked":""}> Bandeau rayé « urgence » (jaune et noir)</label></div>`;
+    <label class="chk" style="margin-top:10px"><input type="checkbox" data-k="avion" ${S.avion?"checked":""}> Nez d'avion en haut à gauche (couverture)</label>
+    <label class="chk"><input type="checkbox" data-k="suite" ${S.suite?"checked":""}> Pastille jaune « La suite » (sujet déjà publié)</label>
+    <p class="hint">Trame UNAC : une couverture, 1 à 3 visuels de détail, puis la clôture avec les contacts et le bloc appli.</p></div>`;
   S.slides.forEach((s, si) => {
-    h += `<div class="card slide-card" data-s="${s.id}"><div class="sh"><b>${S.slides.length > 1 ? `Visuel ${si+1} / ${S.slides.length}` : "Contenu du visuel"}</b>${si>0?`<button class="mini" data-a="sup">↑</button>`:""}${si<S.slides.length-1?`<button class="mini" data-a="sdown">↓</button>`:""}${S.slides.length>1?`<button class="mini danger" data-a="sdel">Supprimer</button>`:""}</div>`;
+    h += `<div class="card slide-card" data-s="${s.id}"><div class="sh"><b>${S.slides.length > 1 ? `Visuel ${si+1} / ${S.slides.length}` : "Contenu du visuel"}</b>${si>0?`<button class="mini" data-a="sup">↑</button>`:""}${si<S.slides.length-1?`<button class="mini" data-a="sdown">↓</button>`:""}${S.slides.length>1?`<button class="mini danger" data-a="sdel">Supprimer</button>`:""}</div>
+      ${S.slides.length > 1 ? `<div class="seg2" style="margin:2px 0 6px"><button data-sset="theme" data-v="" class="${!s.theme?"on":""}">Fond du post</button>${Object.entries(THEMES).map(([k,o]) => `<button data-sset="theme" data-v="${k}" class="${s.theme===k?"on":""}"><span class="sw" style="background:${o.bg}"></span>${o.nom}</button>`).join("")}</div>` : ""}`;
     s.blocs.forEach((b, bi) => {
       const T = TYPES[b.type];
       h += `<div class="blk-card" data-b-id="${b.id}"><div class="bh"><b>${T.nom}</b>${bi>0?`<button class="mini" data-a="bup">↑</button>`:""}${bi<s.blocs.length-1?`<button class="mini" data-a="bdown">↓</button>`:""}<button class="mini danger" data-a="bdel">✕</button></div>
         ${T.champs.map(c => champ(b, c)).join("")}${T.champs.some(c => c[2] === "area") ? `<p class="fmt">${AIDE}</p>` : ""}</div>`;
     });
-    h += `<div class="addblk"><select>${Object.entries(TYPES).map(([k,t]) => `<option value="${k}">${t.nom}</option>`).join("")}</select><button class="mini" data-a="badd">+ Ajouter ce bloc</button></div></div>`;
+    h += `<div class="addblk"><select>${Object.entries(TYPES).filter(([,t]) => !t.cache).map(([k,t]) => `<option value="${k}">${t.nom}</option>`).join("")}</select><button class="mini" data-a="badd">+ Ajouter ce bloc</button></div></div>`;
   });
   h += `<button class="add" id="addSlide">+ Ajouter un visuel (carrousel)</button>
     <p class="hint" style="margin:10px 4px 0">La taille du texte s'ajuste toute seule pour remplir le visuel sans déborder.</p>
@@ -865,6 +1015,7 @@ $("#form").addEventListener("click", e => {
   if(e.target.id === "addSlide"){ S.slides.push(nouvelleSlide()); changed(true); const f = $("#form"); f.scrollTop = f.scrollHeight; return; }
   if(e.target.id === "pubBtn") return publier();
   if(e.target.id === "roCopy") return copyToDraft(S);
+  const ss = e.target.closest("[data-sset]"); if(ss){ slideOf(ss)[ss.dataset.sset] = ss.dataset.v; return changed(true); }
   const st = e.target.closest("[data-set]"); if(st){ S[st.dataset.set] = st.dataset.v; if(st.dataset.set === "section"){ SECTION_DEF = st.dataset.v; try{ localStorage.setItem("chrono:section", SECTION_DEF); }catch(_){} } return changed(true); }
   const pk = e.target.closest("[data-pk]"); if(pk){
     const bloc = blocOf(pk);
@@ -890,7 +1041,7 @@ $("#form").addEventListener("click", e => {
 /* ---------- Rendu ---------- */
 function el(html){ const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
 function slideNode(s){
-  const F = formatDoc(S), T = THEMES[S.theme];
+  const F = formatDoc(S), T = THEMES[cleTheme(s.theme || S.theme)];
   const blocs = s.blocs.filter(b => !blocVide(b));
   const w = document.createElement("div"); w.className = "pwrap";
   const p = document.createElement("section");
@@ -902,11 +1053,18 @@ function slideNode(s){
     return w;
   }
   const titreEnTete = blocs[0] && blocs[0].type === "titre";
+  const enteteEnHaut = blocs[0] && blocs[0].type === "entete";
   const finConcl = blocs.length && blocs[blocs.length-1].type === "conclusion";
-  p.className = "page" + (S.format === "banniere" ? " en-banniere" : "") + (S.avion && !titreEnTete ? "" : " sansavion") + (titreEnTete ? " titre1" : "") + (S.logo === "bas" ? " logobas" : "") + (S.flash ? " flash" : "") + (S.format === "story" ? " story" : "");
+  // pastille « La suite » sur la couverture : elle prend le haut à droite, le logo passe en bas
+  const suite = !!S.suite && S.slides[0] === s && S.format !== "banniere";
+  const logoBas = S.logo === "bas" || suite;
+  const avion = S.avion && S.slides[0] === s && !enteteEnHaut;
+  p.className = "page" + (S.format === "banniere" ? " en-banniere" : "") + (avion ? "" : " sansavion") + (titreEnTete ? " titre1" : "") + (enteteEnHaut ? " entete1" : "") + (T.clair ? " clair" : "") + (logoBas ? " logobas" : "") + (suite ? " suite-on" : "") + (S.format === "story" ? " story" : "");
   const debord = blocs.some(b => (b.type === "illustration" && b.place === "debord") || b.type === "bandeau");
-  p.style.cssText = `width:${F.w}px;height:${F.h}px;--bg:${T.bg}` + (finConcl ? ";--pb:110px" : "") + (debord ? ";--just:flex-start" : titreEnTete ? ";--just:space-between" : "");
-  p.innerHTML = (S.format === "banniere" ? "" : (S.avion && !titreEnTete ? `<img class="avion" src="${IMG}avion-nez.png" alt="">` : "") + `<img class="logo ${S.section === "hop" ? "hop" : ""}" src="${IMG}${(SECTIONS[S.section]||SECTIONS.af).logo}" alt="UNAC">`)
+  p.style.cssText = `width:${F.w}px;height:${F.h}px;--bg:${T.bg};--acc:${T.acc}` + (finConcl && !logoBas ? ";--pb:110px" : "") + (debord || enteteEnHaut ? ";--just:flex-start" : titreEnTete ? ";--just:space-between" : "");
+  // logo rose sur fond gris clair, blanc sur rose ou sur le bandeau titre
+  const sec = SECTIONS[S.section] || SECTIONS.af, logo = T.clair && !(enteteEnHaut && !logoBas) ? sec.logoCouleur : sec.logo;
+  p.innerHTML = (S.format === "banniere" ? "" : (avion ? `<img class="avion" src="${IMG}avion-nez.png" alt="">` : "") + `<img class="logo ${S.section === "hop" ? "hop" : ""}" src="${IMG}${logo}" alt="UNAC">` + (suite ? `<div class="suite">La suite</div>` : ""))
     + `<div class="zone">${blocs.map(blocHTML).join("")}</div>`;
   w.appendChild(p); return w;
 }
@@ -934,7 +1092,7 @@ let pvT = null;
 function schedulePreview(){ clearTimeout(pvT); pvT = setTimeout(renderPreview, 250); }
 
 /* ---------- Aperçu d'exemple : tant que rien n'est saisi, on montre un document type (filigrane « EXEMPLE ») ---------- */
-function exempleDoc(){ const k = SECTION_DEF === "hop" ? "hopRecrutement" : "victoire"; return Object.assign(blank(), JSON.parse(JSON.stringify(MODELES[k]))); }
+function exempleDoc(){ const k = SECTION_DEF === "hop" ? "hopRecrutement" : "info"; return Object.assign(blank(), JSON.parse(JSON.stringify(MODELES[k]))); }
 const enExemple = () => S && S.statut !== "publie" && !hasContent(S);
 function renderPreview(){
   const vide = enExemple(), garde = S;
@@ -1050,9 +1208,9 @@ function ouvrirBanque(){
   $("#bqCats").innerHTML = CATS.map(c => `<button data-cat="${c}">${c}</button>`).join("");
   const g = $("#galerie");
   // AF : modèles Air France + modèles communs ; HOP! : modèles HOP! + modèles communs (logo UNAC HOP!)
-  const COMMUNS = ["alerte","mobilisation","citation","flash"];
+  const COMMUNS = ["r1jPostV2","r1jStoryV2","aVosCotes"];
   const ordre = MODELES_INFO.filter(m => SECTION_DEF === "hop" ? (m.hop || COMMUNS.includes(m.k)) : !m.hop);
-  g.innerHTML = ordre.map(m => { const M = MODELES[m.k] || {}, T = THEMES[M.theme] || THEMES.prune;
+  g.innerHTML = ordre.map(m => { const M = MODELES[m.k] || {}, T = THEMES[cleTheme(M.theme)];
     if(m.lien) return `<div class="mc" data-c="${m.cat}"><a class="th lien" href="${m.lien}"><img src="${m.apercu}" alt=""></a>
       <div class="hd"><b>${m.n}</b><span class="cat">${m.cat}</span><span class="cat hopt">Outil dédié</span></div>
       <p class="ob">${m.obj}</p><div class="chte">Fond gris clair · 1080 × 1768 · photos</div>
@@ -1061,7 +1219,7 @@ function ouvrirBanque(){
     return `<div class="mc" data-c="${m.cat}"><div class="th" data-modele="${m.k}" title="Utiliser ce modèle"></div>
       <div class="hd"><b>${m.n}</b><span class="cat">${m.cat}</span>${m.hop ? `<span class="cat hopt">HOP!</span>` : ""}</div>
       <p class="ob">${m.obj}</p>
-      <div class="chte"><span class="sw" style="background:${T.bg}"></span>${M.format === "banniere" ? "Bannière horizontale" : `${T.nom} · ${FORMATS[M.format].nom}${M.flash ? " · bandeau rayé" : ""}`}</div>
+      <div class="chte"><span class="sw" style="background:${T.bg}"></span>${M.format === "banniere" ? "Bannière horizontale" : `${T.nom} · ${FORMATS[M.format].nom}${(M.slides||[]).length > 1 ? ` · ${M.slides.length} visuels` : ""}${M.suite ? " · « La suite »" : ""}`}</div>
       <ul class="ls ok">${m.pour.map(x => `<li>${x}</li>`).join("")}</ul>
       <ul class="ls ko">${m.eviter.map(x => `<li>${x}</li>`).join("")}</ul>
       <button class="use" data-modele="${m.k}">Utiliser ce visuel</button></div>`; }).join("");
@@ -1095,6 +1253,7 @@ $("#bqBtn").addEventListener("click", ouvrirBanque);
   try{ DOCS = JSON.parse(localStorage.getItem(DOCS_KEY) || "{}") || {}; }catch(e){ DOCS = {}; }
   S = DOCS[localStorage.getItem(CUR_KEY)] || latestDraft() || null;
   if(!S) S = blank();
+  normaliser(S);
   DOCS[S.id] = S;
   document.body.classList.toggle("ro", S.statut === "publie");
   renderForm(); if(document.fonts) await document.fonts.ready; renderPreview();
