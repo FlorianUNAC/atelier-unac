@@ -177,6 +177,13 @@
   .ul span{color:#B33868;font-size:9px;flex:none}
   .stp{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:7px 12px}
   .rond{width:24px;height:24px;border-radius:50%;background:#B33868;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .frise{position:relative;display:flex;flex-direction:column;gap:calc(var(--k)*10px);padding:2px 0}
+  .frise .fr{position:relative;display:grid;grid-template-columns:116px 32px 1fr;align-items:start;break-inside:avoid}
+  .frise .fr:not(:last-child)::before{content:"";position:absolute;left:131px;top:calc(var(--k)*6px + 24px);bottom:calc(var(--k)*-16px);width:2px;background:#E2B3C6}
+  .frise .qd{text-align:right;font-size:calc(var(--k)*11.5px);line-height:1.25;font-weight:700;color:#B33868;text-transform:uppercase;letter-spacing:.02em;padding-top:calc(var(--k)*9px)}
+  .frise .pt{justify-self:center;margin-top:calc(var(--k)*6px);width:24px;height:24px;border-radius:50%;background:#B33868;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .frise .cd{background:#fff;border-radius:10px;padding:calc(var(--k)*8px) 14px;display:flex;flex-direction:column;gap:3px}
+  .frise .cd .t{font-weight:700}
   .bx{background:#F9EEF2;border-radius:12px;padding:calc(var(--k)*12px) 16px;display:flex;flex-direction:column;gap:6px}
   .bx.fonce{background:#B33868}
   .bx.alerte{background:#8E2A52}
@@ -499,6 +506,7 @@ const TYPES = {
   colonnes:{nom:"Deux colonnes", champs:[["gStyle","Gauche : style","select",{clair:"Encadré rose clair",fonce:"Encadré rose foncé",alerte:"Encadré prune",aucun:"Texte simple",tableau:"Tableau"}],["gTitre","Gauche : titre","text"],["gTexte","Gauche : texte","area"],
              ["dStyle","Droite : style","select",{fonce:"Encadré rose foncé",clair:"Encadré rose clair",alerte:"Encadré prune",aucun:"Texte simple",tableau:"Tableau"}],["dTitre","Droite : titre","text"],["dTexte","Droite : texte","area"],["dAlerteTitre","Droite : encadré en dessous (titre)","text"],["dAlerteTexte","Droite : encadré en dessous (texte)","area"]],
              aide:"Style « Tableau » : une ligne par rangée, cellules séparées par <code>|</code>, la 1re ligne = en-têtes."},
+  frise:   {nom:"Frise chronologique", champs:[["texte","Une ligne par étape : Moment | Titre | texte","area"]], aide:"ex. <code>Dès le départ | Prime de départ | vérifiez son traitement fiscal</code> · étapes numérotées sur une ligne de temps"},
   etapes:  {nom:"Étapes numérotées", champs:[["texte","Une ligne par étape : Titre | texte","area"]], aide:"ex. <code>L'arrêt maladie | document original délivré par le médecin</code>"},
   chiffres:{nom:"Chiffres clés", champs:[["texte","Une ligne par chiffre : valeur | unité | texte","area"]], aide:"ex. <code>0,5 | % | de la masse salariale…</code> (unité facultative)"},
   tableau: {nom:"Tableau", champs:[["texte","Une ligne par rangée, cellules séparées par |","area"],["grand","Chiffres en grand (tarifs)","check"]], aide:"La 1re ligne = en-têtes. ex. <code>Formule | PASS Hospi</code>"},
@@ -518,6 +526,7 @@ function blocHTML(b){
       return `<div class="g2"><div class="gcol">${col(b.gStyle||"clair", b.gTitre, b.gTexte)}</div><div class="gcol">${droite}</div></div>`;
     }
     case "etapes": { const r = rows(b.texte); return `<div class="etapes" style="grid-template-columns:repeat(${Math.max(1,Math.min(4,r.length))},minmax(0,1fr))">${r.map((c,i) => `<div class="bx"><span class="rond">${i+1}</span><p class="p" style="font-weight:700">${gras(c[0]||"")}</p>${c[1] ? `<p class="p">${gras(c.slice(1).join(" | "))}</p>` : ""}</div>`).join("")}</div>`; }
+    case "frise": return `<div class="frise">${rows(b.texte).map((c,i) => `<div class="fr"><div class="qd">${gras(c[0]||"")}</div><div class="pt">${i+1}</div><div class="cd"><p class="p t">${gras(c[1]||"")}</p>${c[2] ? `<p class="p">${gras(c.slice(2).join(" | "))}</p>` : ""}</div></div>`).join("")}</div>`;
     case "chiffres": { const r = rows(b.texte); return `<div class="chiffres" style="grid-template-columns:repeat(${Math.max(1,Math.min(4,r.length))},minmax(0,1fr))">${r.map(c => `<div class="bx"><div class="val">${esc(c[0]||"")}${c[1] ? `<small>${esc(c[1])}</small>` : ""}</div><p class="p">${gras(c.slice(2).join(" | "))}</p></div>`).join("")}</div>`; }
     case "tableau": return tabHTML(b.texte, b.grand !== false);
     case "personnes": return String(b.texte||"").split("\n").filter(l => l.trim()).map(l => { const i = l.indexOf(":"); const lab = i > 0 ? l.slice(0,i).trim() : ""; const ns = (i > 0 ? l.slice(i+1) : l).split(",").map(x => x.trim()).filter(Boolean);
