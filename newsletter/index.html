@@ -163,7 +163,7 @@
   .sh2{display:flex;align-items:flex-end;gap:12px;border-bottom:2px solid #B33868;padding-bottom:8px}
   .sh2 h2{flex:1;margin:0;font-size:calc(var(--k)*21.5px);line-height:1.15;font-weight:400;color:#2B2B30;font-family:"Novotype locale","Novotype Medium",Novotype,"T1",sans-serif}
   .sh2 h2 b{color:#B33868;font-weight:400}
-  .sh2 img{height:calc(var(--k)*52px);width:auto;flex:none;margin-bottom:-2px}
+  .sh2 img{height:calc(var(--k)*50px);width:calc(var(--k)*58px);object-fit:contain;object-position:right bottom;flex:none;margin-bottom:-2px}
   .page .p,.page .note,.page .lb,.page li{text-wrap:pretty}
   .page h1,.page h2,.page .lsign{text-wrap:balance}
   .p{font-size:11pt;line-height:max(1.32,calc(var(--k)*1.5));margin:0;color:#2B2B30}
@@ -179,7 +179,7 @@
   .rond{width:24px;height:24px;border-radius:50%;background:#B33868;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
   .frise{position:relative;display:flex;flex-direction:column;gap:calc(var(--k)*10px);padding:2px 0}
   .barres{background:#fff;border-radius:12px;padding:calc(var(--k)*12px) 16px;display:flex;flex-direction:column;gap:calc(var(--k)*9px)}
-  .barres .br{display:grid;grid-template-columns:200px 1fr 74px;align-items:center;gap:12px}
+  .barres .br{display:grid;grid-template-columns:250px 1fr 74px;align-items:center;gap:12px}
   .barres .tr{height:calc(var(--k)*16px);background:#F3E4EA;border-radius:99px;overflow:hidden}
   .barres .fi{height:100%;border-radius:99px;background:linear-gradient(90deg,#D35A8C,#B33868)}
   .barres .fi.cond{background:repeating-linear-gradient(135deg,#B33868 0 6px,#E9A9C3 6px 11px)}
@@ -213,6 +213,7 @@
   .bx.fonce .stp .p,.bx.alerte .stp .p{color:#2B2B30}
   .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
   .gcol{display:flex;flex-direction:column;gap:12px}
+  .gcol > .bx:last-child{flex:1}
   /* Bloc « Dates de stages » : calendrier en tuiles */
   .cal{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
   .calm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;border:1px solid var(--ui-line);border-radius:10px;background:#fcfafb}
@@ -284,9 +285,9 @@
   .nfin .c{text-align:right;font-size:12px}
   .nfin .c b{display:block;font-size:15px;margin-top:2px}
   .nfin .lw{width:44px}
-  .nfinw{flex:none;margin-top:auto;position:relative;padding-top:130px}
+  .nfinw{flex:none;margin-top:auto;position:relative;padding-top:180px}
   .nfinw .nfin{margin-top:0;padding-right:150px}
-  .nfinw .pfin{position:absolute;right:0;bottom:0;height:232px;width:auto;z-index:2;filter:drop-shadow(-4px 0 10px rgba(40,5,20,.18))}
+  .nfinw .pfin{position:absolute;right:0;bottom:0;height:282px;width:auto;z-index:2;filter:drop-shadow(-4px 0 10px rgba(40,5,20,.18))}
 
   @page{size:A4;margin:0}
   @media print{
