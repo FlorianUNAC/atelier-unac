@@ -199,6 +199,10 @@
   .frise .pt{justify-self:center;margin-top:calc(var(--k)*6px);width:24px;height:24px;border-radius:50%;background:#B33868;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
   .frise .cd{background:#fff;border-radius:10px;padding:calc(var(--k)*8px) 14px;display:flex;flex-direction:column;gap:3px}
   .frise .cd .t{font-weight:700}
+  .frise .cd > div{display:flex;flex-direction:column;gap:3px}
+  .frise .cd.ic{flex-direction:row;align-items:center;gap:10px}
+  .frise .cd.ic > div{flex:1;min-width:0}
+  .frise .cd img{flex:none;width:calc(var(--k)*46px);height:auto;max-height:calc(var(--k)*40px);object-fit:contain}
   .bx{background:#F9EEF2;border-radius:12px;padding:calc(var(--k)*12px) 16px;display:flex;flex-direction:column;gap:6px}
   .bx.fonce{background:#B33868}
   .bx.alerte{background:#8E2A52}
@@ -477,7 +481,8 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const moisLabel = m => { const [y,mm] = m.split("-"); return MOIS[+mm-1] + " " + y; };
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2600); }
 const IMG = "../commun/img/";
-const PICTOS = {appli:"Appli / téléphone", factures:"Documents et pièces", lit:"Lit (hospitalisation)", etranger:"Étranger", fonds:"Fonds social / santé", reclamation:"Réclamation", elus:"Élu.es"};
+const PICTOS = {appli:"Appli / téléphone", factures:"Documents et pièces", lit:"Lit (hospitalisation)", etranger:"Étranger", fonds:"Fonds social / santé", reclamation:"Réclamation", elus:"Élu.es",
+  pieces:"Pièces (tarifs)", calendrier:"Calendrier", hausse:"Hausse (graphique)", gamme:"Gamme / niveaux", impots:"Impôts / calcul", coffre:"Épargne (coffre)", billets:"Billets et médaille", cumul:"Travail et revenus", depart:"Départ (valise)"};
 
 /* Texte enrichi : - puce · 1) étape · > note · **gras** */
 function rt(t){
@@ -523,7 +528,7 @@ const TYPES = {
              aide:"Style « Tableau » : une ligne par rangée, cellules séparées par <code>|</code>, la 1re ligne = en-têtes."},
   barres:  {nom:"Graphique en barres", champs:[["titre","Titre (facultatif)","text"],["texte","Une ligne par barre : libellé | valeur | affichage | cond","area"]], aide:"ex. <code>Hausse moyenne | 6.9 | 6,90 %</code> · ajoutez <code>| cond</code> pour une barre hachurée (hypothèse)"},
   evo:     {nom:"Avant → après", champs:[["avantLib","Avant : libellé","text"],["avant","Avant : valeur","text"],["apresLib","Après : libellé","text"],["apres","Après : valeur","text"],["ecart","Écart (pastille)","text"],["texte","Texte à côté (facultatif)","area"]], aide:"ex. <code>2026</code> <code>121,10 €</code> → <code>2027</code> <code>129,99 €</code> · écart <code>+ 8,89 € / mois</code>"},
-  frise:   {nom:"Frise chronologique", champs:[["texte","Une ligne par étape : Moment | Titre | texte","area"]], aide:"ex. <code>Dès le départ | Prime de départ | vérifiez son traitement fiscal</code> · étapes numérotées sur une ligne de temps"},
+  frise:   {nom:"Frise chronologique", champs:[["texte","Une ligne par étape : Moment | Titre | texte | picto","area"]], aide:"ex. <code>Dès le départ | Prime de départ | vérifiez son traitement fiscal | impots</code> · picto facultatif (nom d'un picto de section)"},
   etapes:  {nom:"Étapes numérotées", champs:[["texte","Une ligne par étape : Titre | texte","area"]], aide:"ex. <code>L'arrêt maladie | document original délivré par le médecin</code>"},
   chiffres:{nom:"Chiffres clés", champs:[["texte","Une ligne par chiffre : valeur | unité | texte","area"]], aide:"ex. <code>0,5 | % | de la masse salariale…</code> (unité facultative)"},
   tableau: {nom:"Tableau", champs:[["texte","Une ligne par rangée, cellules séparées par |","area"],["grand","Chiffres en grand (tarifs)","check"]], aide:"La 1re ligne = en-têtes. ex. <code>Formule | PASS Hospi</code>"},
@@ -546,7 +551,8 @@ function blocHTML(b){
     case "barres": { const r = rows(b.texte), num = x => parseFloat(String(x||"").replace(",", ".").replace(/[^\d.]/g, "")) || 0, mx = Math.max(...r.map(c => num(c[1])), 0) || 1;
       return `<div class="barres">${b.titre ? `<p class="lb">${gras(b.titre)}</p>` : ""}${r.map(c => `<div class="br"><p class="p">${gras(c[0]||"")}</p><div class="tr"><div class="fi ${/cond/i.test(c[3]||"") ? "cond" : ""}" style="width:${Math.max(3, num(c[1]) / mx * 100).toFixed(1)}%"></div></div><div class="vl">${esc(c[2]||c[1]||"")}</div></div>`).join("")}</div>`; }
     case "evo": return `<div class="evo"><div class="m"><small>${esc(b.avantLib||"")}</small><b>${esc(b.avant||"")}</b></div><div class="fl"></div><div class="m ap"><small>${esc(b.apresLib||"")}</small><b>${esc(b.apres||"")}</b></div>${b.texte ? `<div class="tx">${rt(b.texte)}</div>` : ""}${b.ecart ? `<span class="ec">${esc(b.ecart)}</span>` : ""}</div>`;
-    case "frise": return `<div class="frise">${rows(b.texte).map((c,i) => `<div class="fr"><div class="qd">${gras(c[0]||"")}</div><div class="pt">${i+1}</div><div class="cd"><p class="p t">${gras(c[1]||"")}</p>${c[2] ? `<p class="p">${gras(c.slice(2).join(" | "))}</p>` : ""}</div></div>`).join("")}</div>`;
+    case "frise": return `<div class="frise">${rows(b.texte).map((c,i) => { const pic = c.length > 3 && PICTOS[c[c.length-1].trim()] ? c[c.length-1].trim() : ""; const tx = (pic ? c.slice(2, -1) : c.slice(2)).join(" | ");
+      return `<div class="fr"><div class="qd">${gras(c[0]||"")}</div><div class="pt">${i+1}</div><div class="cd${pic ? " ic" : ""}"><div><p class="p t">${gras(c[1]||"")}</p>${tx ? `<p class="p">${gras(tx)}</p>` : ""}</div>${pic ? `<img src="${IMG}pictos/${pic}.png" alt="">` : ""}</div></div>`; }).join("")}</div>`;
     case "chiffres": { const r = rows(b.texte); return `<div class="chiffres" style="grid-template-columns:repeat(${Math.max(1,Math.min(4,r.length))},minmax(0,1fr))">${r.map(c => `<div class="bx"><div class="val">${esc(c[0]||"")}${c[1] ? `<small>${esc(c[1])}</small>` : ""}</div><p class="p">${gras(c.slice(2).join(" | "))}</p></div>`).join("")}</div>`; }
     case "tableau": return tabHTML(b.texte, b.grand !== false);
     case "personnes": return String(b.texte||"").split("\n").filter(l => l.trim()).map(l => { const i = l.indexOf(":"); const lab = i > 0 ? l.slice(0,i).trim() : ""; const ns = (i > 0 ? l.slice(i+1) : l).split(",").map(x => x.trim()).filter(Boolean);
