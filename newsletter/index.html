@@ -820,9 +820,11 @@ function buildPages(box){
     const newSec = withHead => el(`<div class="sec ${fond}">${withHead ? head : ""}</div>`);
     let sec = newSec(true); c.appendChild(sec);
     // Les blocs « texte » sont découpés par paragraphe : une section peut ainsi continuer sur la page suivante
-    const nodes = []; blocs.forEach(b => morceaux(b).forEach(h => nodes.push(el(`<div class="blk">${h}</div>`))));
+    const nodes = []; blocs.forEach(b => morceaux(b).forEach(h => { const n = el(`<div class="blk">${h}</div>`); n.dataset.t = b.type; nodes.push(n); }));
     // Le titre part avec au moins le 1er paragraphe (et le 2e si le 1er est très court)
-    const lie = titre && nodes.length > 1 && nodes[0].textContent.length < 120 ? 2 : 1;
+    let lie = titre && nodes.length > 1 && nodes[0].textContent.length < 120 ? 2 : 1;
+    // … et avec le tableau ou le graphique qu'une courte introduction annonce : pas d'intro seule en bas de page
+    if(titre){ const k = nodes.findIndex(n => n.dataset.t !== "texte"); if(k > 0 && k <= 2 && nodes.slice(0, k).reduce((t, n) => t + n.textContent.length, 0) < 320) lie = Math.max(lie, k + 1); }
     const premiers = nodes.slice(0, lie);
     premiers.forEach(n => sec.appendChild(n));
     if(overflows(c) && c.children.length > 1){ c.removeChild(sec); next(); sec = newSec(true); c.appendChild(sec); premiers.forEach(n => sec.appendChild(n)); }
