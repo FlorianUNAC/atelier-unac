@@ -189,9 +189,18 @@
   .sec:has(.illus.grand) > .blk:last-child:not(:has(.illus)){padding-right:170px}
   .page .illus.grand .tx .p{font-size:calc(var(--k)*30px);line-height:1.25}
   .page .illus.grand .tx .p + .p{font-size:calc(var(--k)*17px);color:#5A4A54;margin-top:6px}
+  .xps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--k)*14px)}
+  .xp{background:#fff;border-radius:16px;display:flex;align-items:stretch;overflow:hidden;min-height:calc(var(--k)*118px)}
+  .xph{flex:none;width:calc(var(--k)*112px);background:radial-gradient(120% 90% at 50% 100%,#C24477 0%,#9B2F5B 55%,#6E1F44 100%);position:relative;overflow:hidden}
+  .xph img{position:absolute;left:50%;top:calc(var(--k)*10px);transform:translateX(-50%);height:170%;width:auto;filter:drop-shadow(0 4px 8px rgba(30,0,15,.35))}
+  .xpt{flex:1;padding:calc(var(--k)*14px) calc(var(--k)*16px);display:flex;flex-direction:column;justify-content:center;gap:3px;border-left:4px solid #B33868}
+  .xpn{font-size:calc(var(--k)*17px);line-height:1.2;color:#2B1225}
+  .xpn b{font-weight:700}
+  .xpr{font-size:calc(var(--k)*12.5px);font-weight:700;color:#B33868;text-transform:uppercase;letter-spacing:.04em}
+  .xpd{font-size:calc(var(--k)*12.5px);color:#5A4A54;line-height:1.4;margin-top:4px}
   .vis{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-  .vis img{width:100%;height:auto;max-height:calc(var(--k)*290px);object-fit:contain}
-  .vis.petit img{max-height:calc(var(--k)*190px)}
+  .vis img{height:calc(var(--k)*250px);width:auto;max-width:100%;object-fit:contain}
+  .vis.petit img{height:calc(var(--k)*170px)}
   .vis figcaption{font-size:calc(var(--k)*12px);color:#6E6E74;text-align:center}
   .crx{display:flex;flex-direction:column;gap:calc(var(--k)*10px)}
   .crt{font-weight:700;color:#B33868;font-size:calc(var(--k)*14px);text-transform:none}
@@ -556,6 +565,7 @@ const TYPES = {
              aide:"Style « Tableau » : une ligne par rangée, cellules séparées par <code>|</code>, la 1re ligne = en-têtes."},
   barres:  {nom:"Graphique en barres", champs:[["titre","Titre (facultatif)","text"],["texte","Une ligne par barre : libellé | valeur | affichage | cond","area"]], aide:"ex. <code>Hausse moyenne | 6.9 | 6,90 %</code> · ajoutez <code>| cond</code> pour une barre hachurée (hypothèse)"},
   evo:     {nom:"Avant → après", champs:[["avantLib","Avant : libellé","text"],["avant","Avant : valeur","text"],["apresLib","Après : libellé","text"],["apres","Après : valeur","text"],["ecart","Écart (pastille)","text"],["texte","Texte à côté (facultatif)","area"]], aide:"ex. <code>2026</code> <code>121,10 €</code> → <code>2027</code> <code>129,99 €</code> · écart <code>+ 8,89 € / mois</code>"},
+  experts: {nom:"Experts (cartes portrait)", champs:[["texte","Une ligne par personne : photo (dans img/) | Prénom | NOM | rôle | précision","area"]], aide:"ex. <code>pascale-pierson.png | Pascale | PIERSON | Experte retraite | Stages retraite UNAC | droite</code> · « droite » cale une photo coupée sur un côté"},
   visuel:  {nom:"Visuel (image + légende)", champs:[["src","Image (chemin dans img/, ex. rdv-appli-mockup.png)","text"],["legende","Légende (facultatif)","text"],["taille","Taille","select",{"":"Normale",petit:"Petite"}]], aide:"Image déposée dans <code>newsletter/img/</code> : captures d'appli en mockup, photo…"},
   creneaux:{nom:"Créneaux (calendrier)", champs:[["titre","Titre (facultatif)","text"],["texte","Une ligne par date : Jour | n° | mois | horaires séparés par ·","area"]], aide:"ex. <code>Mardi | 5 | janvier | 10h00 · 13h00 · 15h00</code> · 3 dates par rangée"},
   illus:   {nom:"Illustration + message", champs:[["picto","Illustration","select",{fetes:"Fêtes de fin d'année",depart:"Départ (valise)",hausse:"Hausse",gamme:"Gamme",billets:"Billets et médaille",coffre:"Épargne",impots:"Impôts",calendrier:"Calendrier"}],["taille","Taille","select",{"":"Bandeau (illustration à gauche)",grand:"Grande, centrée"}],["texte","Message","area"]], aide:"Illustration isométrique à gauche, message en grand à droite (vœux, conclusion…)"},
@@ -579,6 +589,7 @@ function blocHTML(b){
       return `<div class="g2"><div class="gcol">${col(b.gStyle||"clair", b.gTitre, b.gTexte)}</div><div class="gcol">${droite}</div></div>`;
     }
     case "etapes": { const r = rows(b.texte); return `<div class="etapes" style="grid-template-columns:repeat(${Math.max(1,Math.min(4,r.length))},minmax(0,1fr))">${r.map((c,i) => `<div class="bx"><span class="rond">${i+1}</span><p class="p" style="font-weight:700">${gras(c[0]||"")}</p>${c[1] ? `<p class="p">${gras(c.slice(1).join(" | "))}</p>` : ""}</div>`).join("")}</div>`; }
+    case "experts": return `<div class="xps">${rows(b.texte).map(c => `<div class="xp"><div class="xph"><img src="img/${esc(c[0]||"")}" alt=""${/droite/i.test(c[5]||"") ? ' style="left:auto;right:0;transform:none"' : ""}></div><div class="xpt"><p class="xpn"><b>${esc(c[1]||"")}</b> ${esc(c[2]||"")}</p><p class="xpr">${esc(c[3]||"")}</p>${c[4] ? `<p class="xpd">${gras(c[4])}</p>` : ""}</div></div>`).join("")}</div>`;
     case "visuel": return `<figure class="vis ${b.taille === "petit" ? "petit" : ""}"><img src="img/${esc(b.src||"")}" alt="${esc(b.legende||"")}">${b.legende ? `<figcaption>${gras(b.legende)}</figcaption>` : ""}</figure>`;
     case "creneaux": { const r = rows(b.texte); return `<div class="crx">${b.titre ? `<p class="crt">${gras(b.titre)}</p>` : ""}<div class="crg">${r.map(c => `<div class="crd"><div class="crh"><span>${esc(c[0]||"")}</span></div><div class="crn">${esc(c[1]||"")}</div><div class="crm">${esc(c[2]||"")}</div><div class="crp">${String(c[3]||"").split(/\s*[·,]\s*/).filter(Boolean).map(h => `<span>${esc(h)}</span>`).join("")}</div></div>`).join("")}</div></div>`; }
     case "illus": return `<div class="illus ${b.taille === "grand" ? "grand" : ""}"><img src="${IMG}pictos/${esc(b.picto||"fetes")}.png" alt=""><div class="tx">${rt(b.texte||"")}</div></div>`;
