@@ -189,6 +189,9 @@
   .sec:has(.illus.grand) > .blk:last-child:not(:has(.illus)){padding-right:170px}
   .page .illus.grand .tx .p{font-size:calc(var(--k)*30px);line-height:1.25}
   .page .illus.grand .tx .p + .p{font-size:calc(var(--k)*17px);color:#5A4A54;margin-top:6px}
+  .vis{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .vis img{width:100%;height:auto;max-height:calc(var(--k)*290px);object-fit:contain}
+  .vis figcaption{font-size:calc(var(--k)*12px);color:#6E6E74;text-align:center}
   .crx{display:flex;flex-direction:column;gap:calc(var(--k)*10px)}
   .crt{font-weight:700;color:#B33868;font-size:calc(var(--k)*14px);text-transform:none}
   .crg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--k)*12px)}
@@ -552,6 +555,7 @@ const TYPES = {
              aide:"Style « Tableau » : une ligne par rangée, cellules séparées par <code>|</code>, la 1re ligne = en-têtes."},
   barres:  {nom:"Graphique en barres", champs:[["titre","Titre (facultatif)","text"],["texte","Une ligne par barre : libellé | valeur | affichage | cond","area"]], aide:"ex. <code>Hausse moyenne | 6.9 | 6,90 %</code> · ajoutez <code>| cond</code> pour une barre hachurée (hypothèse)"},
   evo:     {nom:"Avant → après", champs:[["avantLib","Avant : libellé","text"],["avant","Avant : valeur","text"],["apresLib","Après : libellé","text"],["apres","Après : valeur","text"],["ecart","Écart (pastille)","text"],["texte","Texte à côté (facultatif)","area"]], aide:"ex. <code>2026</code> <code>121,10 €</code> → <code>2027</code> <code>129,99 €</code> · écart <code>+ 8,89 € / mois</code>"},
+  visuel:  {nom:"Visuel (image + légende)", champs:[["src","Image (chemin dans img/, ex. rdv-appli-mockup.png)","text"],["legende","Légende (facultatif)","text"]], aide:"Image déposée dans <code>newsletter/img/</code> : captures d'appli en mockup, photo…"},
   creneaux:{nom:"Créneaux (calendrier)", champs:[["titre","Titre (facultatif)","text"],["texte","Une ligne par date : Jour | n° | mois | horaires séparés par ·","area"]], aide:"ex. <code>Mardi | 5 | janvier | 10h00 · 13h00 · 15h00</code> · 3 dates par rangée"},
   illus:   {nom:"Illustration + message", champs:[["picto","Illustration","select",{fetes:"Fêtes de fin d'année",depart:"Départ (valise)",hausse:"Hausse",gamme:"Gamme",billets:"Billets et médaille",coffre:"Épargne",impots:"Impôts",calendrier:"Calendrier"}],["taille","Taille","select",{"":"Bandeau (illustration à gauche)",grand:"Grande, centrée"}],["texte","Message","area"]], aide:"Illustration isométrique à gauche, message en grand à droite (vœux, conclusion…)"},
   frise:   {nom:"Frise chronologique", champs:[["texte","Une ligne par étape : Moment | Titre | texte | picto","area"]], aide:"ex. <code>Dès le départ | Prime de départ | vérifiez son traitement fiscal | impots</code> · picto facultatif (nom d'un picto de section)"},
@@ -574,6 +578,7 @@ function blocHTML(b){
       return `<div class="g2"><div class="gcol">${col(b.gStyle||"clair", b.gTitre, b.gTexte)}</div><div class="gcol">${droite}</div></div>`;
     }
     case "etapes": { const r = rows(b.texte); return `<div class="etapes" style="grid-template-columns:repeat(${Math.max(1,Math.min(4,r.length))},minmax(0,1fr))">${r.map((c,i) => `<div class="bx"><span class="rond">${i+1}</span><p class="p" style="font-weight:700">${gras(c[0]||"")}</p>${c[1] ? `<p class="p">${gras(c.slice(1).join(" | "))}</p>` : ""}</div>`).join("")}</div>`; }
+    case "visuel": return `<figure class="vis"><img src="img/${esc(b.src||"")}" alt="${esc(b.legende||"")}">${b.legende ? `<figcaption>${gras(b.legende)}</figcaption>` : ""}</figure>`;
     case "creneaux": { const r = rows(b.texte); return `<div class="crx">${b.titre ? `<p class="crt">${gras(b.titre)}</p>` : ""}<div class="crg">${r.map(c => `<div class="crd"><div class="crh"><span>${esc(c[0]||"")}</span></div><div class="crn">${esc(c[1]||"")}</div><div class="crm">${esc(c[2]||"")}</div><div class="crp">${String(c[3]||"").split(/\s*[·,]\s*/).filter(Boolean).map(h => `<span>${esc(h)}</span>`).join("")}</div></div>`).join("")}</div></div>`; }
     case "illus": return `<div class="illus ${b.taille === "grand" ? "grand" : ""}"><img src="${IMG}pictos/${esc(b.picto||"fetes")}.png" alt=""><div class="tx">${rt(b.texte||"")}</div></div>`;
     case "barres": { const r = rows(b.texte), num = x => parseFloat(String(x||"").replace(",", ".").replace(/[^\d.]/g, "")) || 0, mx = Math.max(...r.map(c => num(c[1])), 0) || 1;
