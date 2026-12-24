@@ -188,6 +188,7 @@
   .sec .blk:has(.illus.grand){flex:1;display:flex;flex-direction:column;justify-content:center}
   .sec:has(.illus.grand) > .blk:last-child:not(:has(.illus)){padding-right:170px}
   .page .illus.grand .tx .p{font-size:calc(var(--k)*30px);line-height:1.25}
+  .page .illus.grand .tx .p + .p{font-size:calc(var(--k)*17px);color:#5A4A54;margin-top:6px}
   .barres{background:#fff;border-radius:12px;padding:calc(var(--k)*12px) 16px;display:flex;flex-direction:column;gap:calc(var(--k)*9px)}
   .barres .br{display:grid;grid-template-columns:250px 1fr 74px;align-items:center;gap:12px}
   .barres .tr{height:calc(var(--k)*16px);background:#F3E4EA;border-radius:99px;overflow:hidden}
@@ -260,7 +261,8 @@
   .enbref .ck .p{font-size:calc(var(--k)*12.8px)}
   .etapes{display:grid;gap:12px}
   .etapes .bx{gap:5px}
-  .etapes .bx .p{font-size:calc(var(--k)*12.6px)}
+  .etapes .bx .p{font-size:calc(var(--k)*12.6px);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  .etapes .bx{min-width:0}
   .chiffres{display:grid;gap:12px}
   .chiffres .val{font-size:calc(var(--k)*28px);font-weight:700;color:#B33868;line-height:1}
   .chiffres .val small{font-size:13px;margin-left:3px}
