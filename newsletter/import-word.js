@@ -248,7 +248,7 @@
 
   /* ---------- Interface ---------- */
   let RES = null;
-  const NOMS = {texte:"Texte", enbref:"En bref", encadre:"Encadré", colonnes:"Deux colonnes", etapes:"Étapes", frise:"Frise", illus:"Illustration", barres:"Graphique", evo:"Avant / après", chiffres:"Chiffres clés", tableau:"Tableau", roles:"Tableau clé / valeur"};
+  const NOMS = {texte:"Texte", enbref:"En bref", encadre:"Encadré", colonnes:"Deux colonnes", etapes:"Étapes", frise:"Frise", creneaux:"Créneaux", illus:"Illustration", barres:"Graphique", evo:"Avant / après", chiffres:"Chiffres clés", tableau:"Tableau", roles:"Tableau clé / valeur"};
   function resume(r){
     const nb = r.sections.reduce((n, s) => n + s.blocs.length, 0);
     return `<p class="hint" style="color:#23764a;margin:12px 0 8px">✓ ${r.sections.length} section${r.sections.length>1?"s":""}, ${nb} bloc${nb>1?"s":""} mis en forme automatiquement${r.titre ? ` · titre : « ${escH(r.titre)} »` : ""}</p>
